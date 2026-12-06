@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#0b5c4b" />
-    <meta name="description" content="Kết quả Vietlott Power 6/55 & Mega 6/45 cập nhật mỗi lần mở app, phân tích thống kê tham khảo và tạo tin nhắn mua vé SMS 9969 đúng cú pháp." />
+    <meta name="description" content="Kết quả Vietlott Power 6/55, Mega 6/45 & Xổ số 3 Miền cập nhật đa nguồn tự động lúc 18:45, phân tích thống kê tham khảo và tạo tin nhắn mua vé SMS 9969 đúng cú pháp." />
     <link rel="icon" href="assets/icon-192.png" />
     <link rel="apple-touch-icon" href="assets/icon-192.png" />
     <link rel="manifest" href="manifest.json" />
-    <title>Vietlott Live Analytics — SMS 9969</title>
+    <title>Vietlott 9969 &amp; XS 3 Miền — Live Analytics</title>
     <style>
       :root{
         color-scheme: light;
@@ -112,9 +112,7 @@
         gap:4px;
         white-space:nowrap;
       }
-      .sync-bar{
-        background:rgba(0,0,0,.18);
-      }
+      .sync-bar{background:rgba(0,0,0,.18)}
       .sync-bar-in{
         max-width:680px;
         margin:0 auto;
@@ -154,7 +152,7 @@
         white-space:nowrap;
       }
 
-      /* ---------- mode switch (non-sticky for max viewport) ---------- */
+      /* ---------- mode switch ---------- */
       .modebar{padding:8px 0 4px}
       .segmented{
         display:grid;
@@ -165,19 +163,21 @@
         border-radius:14px;
         padding:4px;
       }
+      .segmented.tri{grid-template-columns:1fr 1fr 1fr}
       .segmented button{
         min-height:44px;
-        padding:6px 8px;
+        padding:6px 6px;
         border:0;
         border-radius:10px;
         background:transparent;
         font-weight:800;
-        font-size:15px;
+        font-size:14.5px;
         color:var(--muted);
         line-height:1.2;
       }
       .segmented button.on-power{background:var(--power);color:#fff}
       .segmented button.on-mega{background:var(--mega);color:#fff}
+      .segmented button.on-brand{background:var(--brand);color:#fff}
       .segmented button small{
         display:block;
         font-size:10.5px;
@@ -238,13 +238,21 @@
         padding:9px 12px;
         font-size:13px;
       }
+      .info-banner{
+        background:var(--surface2);
+        border:1px solid var(--line);
+        border-left:4px solid var(--brand);
+        border-radius:12px;
+        padding:10px 12px;
+        font-size:13px;
+      }
       @media (prefers-color-scheme: dark){
         .warn{background:#2c2410;border-color:#6b5518;color:#f3d98b}
       }
       .ok-text{color:var(--ok);font-weight:700}
       .err-text{color:var(--danger);font-weight:700}
       details.card summary{cursor:pointer;font-weight:800;font-size:14.5px;min-height:40px;display:flex;align-items:center}
-      input[type="text"],input[type="number"],input[type="date"],select,textarea{
+      input[type="text"],input[type="url"],input[type="number"],input[type="date"],select,textarea{
         min-height:46px;
         border:1.5px solid var(--line);
         border-radius:12px;
@@ -302,6 +310,209 @@
       .hist-item{border-top:1px solid var(--line);padding:9px 0}
       .hist-item:first-of-type{border-top:0;padding-top:2px}
 
+      /* ---------- daily Vietlott recommendations ---------- */
+      .daily-card{
+        border:1.5px solid var(--brand);
+        background:linear-gradient(180deg, rgba(11,92,75,.06) 0%, var(--surface) 44%);
+      }
+      @media (prefers-color-scheme: dark){
+        .daily-card{background:linear-gradient(180deg, rgba(18,128,95,.16) 0%, var(--surface) 44%)}
+      }
+      .daily-badge{
+        display:inline-flex;align-items:center;gap:4px;
+        font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;
+        background:var(--gold);color:var(--gold-ink);white-space:nowrap;
+      }
+      .daily-set{
+        background:var(--surface2);
+        border:1px solid var(--line);
+        border-radius:12px;
+        padding:10px 12px;
+        margin-top:9px;
+      }
+      .daily-set-head{
+        display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;
+      }
+      .daily-set-title{font-weight:800;font-size:13.5px;color:var(--brand)}
+
+      /* ---------- XS 3 MIỀN TABLES ---------- */
+      .xs-table{
+        width:100%;
+        border-collapse:collapse;
+        font-variant-numeric:tabular-nums;
+        margin-top:6px;
+        border:1px solid var(--line);
+        border-radius:10px;
+        overflow:hidden;
+      }
+      .xs-table th,.xs-table td{
+        border:1px solid var(--line);
+        padding:7px 6px;
+        text-align:center;
+        vertical-align:middle;
+      }
+      .xs-table th{
+        background:var(--surface2);
+        font-size:12.5px;
+        font-weight:800;
+        color:var(--muted);
+        width:44px;
+      }
+      .xs-table .xs-nums{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:4px 12px;
+        font-weight:700;
+        font-size:16px;
+        letter-spacing:.5px;
+      }
+      .xs-table tr.row-db th{color:var(--power);background:rgba(217,35,46,.08)}
+      .xs-table tr.row-db .xs-nums{
+        color:var(--power);
+        font-size:22px;
+        font-weight:900;
+        letter-spacing:1.2px;
+      }
+      .xs-table tr.row-g8 .xs-nums{
+        color:var(--power);
+        font-size:18px;
+        font-weight:900;
+      }
+      .xs-num{
+        display:inline-block;
+        padding:1px 5px;
+        border-radius:6px;
+        transition:background .15s;
+      }
+      .xs-num.hit-full{
+        background:var(--gold);
+        color:#2a1e00;
+        box-shadow:0 0 0 2px var(--power);
+      }
+      .xs-num.hit-loto{
+        background:rgba(11,122,75,.18);
+        color:var(--ok);
+        outline:1.5px solid var(--ok);
+      }
+      .loto-table{
+        width:100%;
+        border-collapse:collapse;
+        font-size:13.5px;
+        font-variant-numeric:tabular-nums;
+      }
+      .loto-table th,.loto-table td{
+        border-bottom:1px solid var(--line);
+        padding:5px 8px;
+        text-align:left;
+      }
+      .loto-table th{
+        width:46px;
+        text-align:center;
+        font-weight:800;
+        background:var(--surface2);
+        color:var(--brand);
+      }
+      .loto-badge{
+        display:inline-block;
+        padding:1px 6px;
+        margin:2px 3px 2px 0;
+        border-radius:6px;
+        background:var(--surface2);
+        font-weight:700;
+      }
+      .loto-badge.is-db{
+        background:var(--power);
+        color:#fff;
+      }
+      .loto-cam{
+        display:inline-block;
+        font-size:11.5px;
+        font-weight:800;
+        padding:2px 7px;
+        border-radius:6px;
+        background:rgba(194,36,48,.12);
+        color:var(--danger);
+      }
+      /* ---------- XS 3M 2-digit advice ---------- */
+      .xs-adv-strip{
+        display:grid;
+        grid-template-columns:repeat(3,1fr);
+        gap:6px;
+        margin:8px 0 10px;
+      }
+      .xs-adv-mini{
+        background:var(--surface2);
+        border:1.5px solid var(--line);
+        border-radius:11px;
+        padding:7px 6px;
+        text-align:center;
+        cursor:pointer;
+      }
+      .xs-adv-mini.on{
+        border-color:var(--brand);
+        background:rgba(11,92,75,.08);
+      }
+      .xs-adv-mini .lbl{
+        font-size:11px;
+        font-weight:800;
+        color:var(--muted);
+        display:block;
+      }
+      .xs-adv-mini.on .lbl{color:var(--brand)}
+      .xs-adv-mini .nums{
+        font-size:15px;
+        font-weight:900;
+        color:var(--ink);
+        margin-top:2px;
+        letter-spacing:.4px;
+      }
+      .xs-picks{
+        display:flex;
+        flex-wrap:wrap;
+        gap:7px;
+        margin:8px 0 6px;
+      }
+      .xs-pick-ball{
+        min-width:40px;
+        height:40px;
+        padding:0 10px;
+        border-radius:999px;
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        font-weight:900;
+        font-size:16px;
+        letter-spacing:.5px;
+        color:#fff;
+        background:var(--brand);
+        box-shadow:0 2px 5px rgba(0,0,0,.15);
+      }
+      .xs-pick-ball.red{background:var(--power)}
+      .xs-pick-ball.gold{background:var(--gold);color:var(--gold-ink)}
+      .xs-adv-box{
+        background:var(--surface2);
+        border:1px solid var(--line);
+        border-radius:11px;
+        padding:9px 11px;
+        margin-top:8px;
+        font-size:13px;
+      }
+      .xs-adv-box b{color:var(--ink)}
+      .src-pill{
+        display:inline-flex;
+        align-items:center;
+        gap:5px;
+        font-size:12px;
+        font-weight:700;
+        padding:3px 9px;
+        border-radius:999px;
+        background:var(--surface2);
+        border:1px solid var(--line);
+      }
+      .src-pill.ok{border-color:var(--ok);color:var(--ok)}
+      .src-pill.err{border-color:var(--danger);color:var(--danger)}
+
       /* ---------- stats ---------- */
       .stat-grid{display:grid;grid-template-columns:1fr;gap:8px}
       @media (min-width:720px){.stat-grid{grid-template-columns:1fr 1fr}}
@@ -346,7 +557,7 @@
       .total-line{display:flex;justify-content:space-between;align-items:baseline;font-size:14.5px;margin:6px 0}
       .total-line b{font-size:18px}
 
-      /* ---------- bottom nav (no clipped text) ---------- */
+      /* ---------- bottom nav (5 tabs, no clipped text) ---------- */
       nav.bottom{
         position:fixed;
         left:0;
@@ -358,12 +569,12 @@
         padding-bottom:max(8px, env(safe-area-inset-bottom));
         box-shadow:0 -2px 10px rgba(0,0,0,.08);
       }
-      .bottom-in{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+      .bottom-in{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
       .bottom button{
         min-height:56px;
         border:0;
         background:transparent;
-        font-size:11.5px;
+        font-size:10.5px;
         line-height:1.2;
         font-weight:700;
         color:var(--muted);
@@ -372,9 +583,10 @@
         align-items:center;
         justify-content:center;
         gap:2px;
-        padding:6px 2px 4px;
+        padding:6px 1px 4px;
+        white-space:nowrap;
       }
-      .bottom button .ic{font-size:19px;line-height:1}
+      .bottom button .ic{font-size:18px;line-height:1}
       .bottom button.on{color:var(--brand)}
       .tabpage{display:none}.tabpage.on{display:block}
 
@@ -395,19 +607,19 @@
       .rec-reasons li{margin:3px 0}
       .logbox{
         background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;
-        font-size:12px;font-family:ui-monospace,Menlo,Consolas,monospace;max-height:180px;overflow:auto;
+        font-size:12px;font-family:ui-monospace,Menlo,Consolas,monospace;max-height:200px;overflow:auto;
         white-space:pre-wrap;word-break:break-word;
       }
       .countdown{font-variant-numeric:tabular-nums;font-weight:900}
     </style>
   </head>
   <body>
-    <!-- Compact 2-Tier Sticky Header (~76px total) -->
+    <!-- Compact 2-Tier Sticky Header -->
     <header class="top">
       <div class="top-main">
         <div class="top-title">
-          Vietlott 9969
-          <small>Power 6/55 • Mega 6/45 • SMS 9969</small>
+          Vietlott 9969 &amp; XS 3 Miền
+          <small>Power 6/55 • Mega 6/45 • XSMB/MT/MN 18:45</small>
         </div>
         <div class="top-actions">
           <button class="icon-btn" id="btn-refresh" type="button" aria-label="Cập nhật kết quả mới nhất">⟳</button>
@@ -426,16 +638,15 @@
     </header>
 
     <div class="wrap">
-      <!-- Non-sticky Mode Switcher -->
-      <div class="modebar">
-        <div class="segmented" role="tablist" aria-label="Chọn loại vé">
-          <button type="button" id="mode-power">Power 6/55<small>Thứ 3 • 5 • 7 — 18:00</small></button>
-          <button type="button" id="mode-mega">Mega 6/45<small>Thứ 4 • 6 • CN — 18:00</small></button>
-        </div>
-      </div>
-
-      <!-- ============ TAB: KẾT QUẢ ============ -->
+      <!-- ============ TAB 1: VIETLOTT ============ -->
       <section class="tabpage on" id="page-results">
+        <div class="modebar">
+          <div class="segmented" role="tablist" aria-label="Chọn loại vé">
+            <button type="button" id="mode-power">Power 6/55<small>Thứ 3 • 5 • 7 — 18:00</small></button>
+            <button type="button" id="mode-mega">Mega 6/45<small>Thứ 4 • 6 • CN — 18:00</small></button>
+          </div>
+        </div>
+
         <div class="card" id="next-card">
           <div class="row">
             <h2 style="margin:0">Kỳ quay sắp tới</h2>
@@ -456,13 +667,17 @@
           <div class="tiny muted" id="latest-src" style="margin-top:6px"></div>
         </div>
 
-        <div class="card" id="quickpick-card">
-          <h2>Gợi ý nhanh cho kỳ tới</h2>
-          <div class="balls nowrap" id="quick-balls"></div>
-          <div class="small muted" id="quick-reason" style="margin-top:7px"></div>
+        <div class="card daily-card" id="daily-rec-card">
+          <div class="row" style="justify-content:space-between;align-items:center">
+            <h2 style="margin:0">🎯 Bộ số khuyến nghị Vietlott hôm nay</h2>
+            <span class="daily-badge" id="daily-date-badge">—</span>
+          </div>
+          <div class="small muted" id="daily-schedule-note" style="margin-top:4px">—</div>
+          <div id="daily-pin-note" class="tiny ok-text" style="margin-top:4px;display:none"></div>
+          <div id="daily-rec-list"></div>
           <div class="row" style="margin-top:10px">
-            <button class="btn primary" type="button" id="btn-quick-sms" style="flex:1">+ Đưa vào SMS 9969</button>
-            <button class="btn" type="button" id="btn-quick-more" style="flex:1">Xem phân tích →</button>
+            <button class="btn sm" type="button" id="btn-daily-reroll" style="flex:1">🔄 Tạo lại bộ khác</button>
+            <button class="btn sm" type="button" id="btn-quick-more" style="flex:1">Xem phân tích sâu →</button>
           </div>
         </div>
 
@@ -499,8 +714,99 @@
         </details>
       </section>
 
-      <!-- ============ TAB: PHÂN TÍCH ============ -->
+      <!-- ============ TAB 2: XS 3 MIỀN ============ -->
+      <section class="tabpage" id="page-xs3m">
+        <!-- Auto 18:45 Schedule Banner -->
+        <div class="card" style="padding:11px 13px">
+          <div class="row" style="justify-content:space-between;align-items:flex-start">
+            <div>
+              <h2 style="margin:0">⏰ Tự động cập nhật XS 3 Miền lúc 18:45</h2>
+              <div class="small muted" style="margin-top:3px">Giờ Việt Nam (UTC+7): <b class="countdown" id="vn-clock">--:--:--</b></div>
+              <div class="small" id="xs3m-auto-status" style="margin-top:2px">Đang kiểm tra lịch…</div>
+            </div>
+            <button class="btn primary sm" type="button" id="btn-sync-xs3m">⟳ Cập nhật 3 miền</button>
+          </div>
+        </div>
+
+        <!-- Region Switcher -->
+        <div class="modebar" style="padding-top:2px">
+          <div class="segmented tri" role="tablist" aria-label="Chọn miền xổ số">
+            <button type="button" id="xs-reg-mb" class="on-brand">Miền Bắc<small>18:15</small></button>
+            <button type="button" id="xs-reg-mt">Miền Trung<small>17:15</small></button>
+            <button type="button" id="xs-reg-mn">Miền Nam<small>16:15</small></button>
+          </div>
+        </div>
+
+        <!-- NEW CARD: Lời khuyên 2 số cuối (XS 3 Miền) -->
+        <div class="card daily-card" id="xs-advice-card">
+          <div class="row" style="justify-content:space-between;align-items:center">
+            <h2 style="margin:0">🎯 Lời khuyên 2 số cuối hôm nay</h2>
+            <span class="daily-badge" id="xs-adv-badge">—</span>
+          </div>
+          <div class="tiny muted" style="margin-top:3px">Tổng hợp nhanh 3 miền (chạm để chuyển miền):</div>
+          <div class="xs-adv-strip" id="xs-adv-strip"></div>
+
+          <div id="xs-adv-body"></div>
+
+          <div class="row" style="margin-top:10px">
+            <button class="btn sm" type="button" id="btn-xs-advice-reroll" style="flex:1">🔄 Đổi gợi ý</button>
+            <button class="btn primary sm" type="button" id="btn-xs-advice-copy" style="flex:1">📋 Sao chép</button>
+          </div>
+          <div class="warn" style="margin-top:10px">⚠️ Mọi gợi ý 2 số cuối chỉ mang tính thống kê tham khảo từ kỳ quay gần nhất. Xổ số là ngẫu nhiên, không có công thức dự đoán chính xác — hãy chơi vui có trách nhiệm.</div>
+        </div>
+
+        <!-- Date & Station Filter + Quick Ticket Checker -->
+        <div class="card">
+          <div class="row">
+            <div style="flex:1;min-width:140px">
+              <label class="fl" for="xs-date-sel" style="margin-top:0">Ngày mở thưởng</label>
+              <select id="xs-date-sel"></select>
+            </div>
+            <div id="xs-station-wrap" style="flex:1;min-width:140px;display:none">
+              <label class="fl" for="xs-station-sel" style="margin-top:0">Chọn tỉnh / đài</label>
+              <select id="xs-station-sel"></select>
+            </div>
+          </div>
+
+          <label class="fl" for="xs-check-input">🔍 Dò vé nhanh 3 miền (nhập 2–6 chữ số cuối)</label>
+          <div class="row">
+            <input type="text" id="xs-check-input" inputmode="numeric" maxlength="6" placeholder="Ví dụ: 86 hoặc 123456" style="flex:1" />
+            <button class="btn primary sm" type="button" id="btn-xs-check">Dò số</button>
+            <button class="btn sm" type="button" id="btn-xs-clear">Xoá</button>
+          </div>
+          <div id="xs-check-result" class="small" style="margin-top:8px"></div>
+        </div>
+
+        <!-- Prize Tables Container -->
+        <div id="xs-tables-wrap"></div>
+
+        <!-- Loto Head-Tail Table -->
+        <div class="card" id="xs-loto-card">
+          <h2>📊 Thống kê Đầu - Đuôi (Lô tô 2 số cuối)</h2>
+          <div class="tiny muted" id="xs-loto-sub" style="margin-bottom:6px">Tự động tổng hợp từ bảng kết quả đang xem (số đỏ là Giải ĐB).</div>
+          <div id="xs-loto-wrap"></div>
+        </div>
+
+        <!-- External Reference Links -->
+        <div class="card">
+          <h2>Nguồn đối chiếu XS 3 Miền</h2>
+          <div class="row">
+            <a class="btn sm" href="https://xskt.com.vn/" target="_blank" rel="noopener" style="flex:1">🌐 xskt.com.vn</a>
+            <a class="btn sm" href="https://www.minhngoc.net.vn/" target="_blank" rel="noopener" style="flex:1">🌐 minhngoc.net.vn</a>
+          </div>
+          <div class="tiny muted" id="xs-src-meta" style="margin-top:6px"></div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 3: PHÂN TÍCH ============ -->
       <section class="tabpage" id="page-analytics">
+        <div class="modebar">
+          <div class="segmented" role="tablist" aria-label="Chọn loại vé phân tích">
+            <button type="button" id="mode-power-an">Power 6/55<small>01–55</small></button>
+            <button type="button" id="mode-mega-an">Mega 6/45<small>01–45</small></button>
+          </div>
+        </div>
+
         <div class="card">
           <h2>Chọn kỳ sắp tới để phân tích</h2>
           <div class="row" id="target-chips"></div>
@@ -569,8 +875,15 @@
         </div>
       </section>
 
-      <!-- ============ TAB: SMS 9969 ============ -->
+      <!-- ============ TAB 4: SMS 9969 ============ -->
       <section class="tabpage" id="page-sms">
+        <div class="modebar">
+          <div class="segmented" role="tablist" aria-label="Chọn loại vé SMS">
+            <button type="button" id="mode-power-sms">Power 6/55<small>Mã 655</small></button>
+            <button type="button" id="mode-mega-sms">Mega 6/45<small>Mã 645</small></button>
+          </div>
+        </div>
+
         <div class="card">
           <h2>Soạn tin nhắn mua vé gửi 9969</h2>
           <div class="small muted">
@@ -622,18 +935,32 @@
         </div>
       </section>
 
-      <!-- ============ TAB: DỮ LIỆU ============ -->
+      <!-- ============ TAB 5: DỮ LIỆU ============ -->
       <section class="tabpage" id="page-data">
         <div class="card">
-          <h2>Đồng bộ kết quả</h2>
-          <div class="small" id="sync-detail">App chỉ tải kết quả từ trang chính thức <b>vietlott.vn</b> mỗi lần mở và khi bấm Cập nhật. Kết quả gần nhất được lưu trên máy để xem khi không tải được, kèm mốc thời gian cập nhật.</div>
-          <button class="btn primary block" type="button" id="btn-sync-now" style="margin-top:10px">⟳ Cập nhật ngay bây giờ</button>
-          <div class="row" style="margin-top:8px">
-            <a class="btn" href="https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-655" target="_blank" rel="noopener" style="flex:1">🌐 Power 6/55 (vietlott.vn)</a>
-            <a class="btn" href="https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-645" target="_blank" rel="noopener" style="flex:1">🌐 Mega 6/45 (vietlott.vn)</a>
+          <h2>Đồng bộ đa nguồn (Vietlott &amp; XS 3 Miền)</h2>
+          <div class="small muted">
+            Hệ thống tự động thử tuần tự nhiều nguồn &amp; cổng proxy (<code>rss2json</code>, <code>allorigins</code>, <code>corsproxy</code>, <code>codetabs</code>) từ <b>xskt.com.vn</b>, <b>vietlott.vn</b> và <b>minhngoc.net.vn</b> để vượt lỗi chặn CORS và lấy kết quả sớm nhất.
           </div>
-          <div class="tiny muted" style="margin-top:6px">Nếu trình duyệt chặn tải trực tiếp từ vietlott.vn (CORS), hãy mở hai trang chính thức trên để đối chiếu rồi nhập thủ công ở mục Kết quả.</div>
-          <h3>Nhật ký đồng bộ</h3>
+          <div class="row" style="margin-top:10px">
+            <button class="btn primary" type="button" id="btn-sync-now" style="flex:1">⟳ Đồng bộ tất cả</button>
+            <button class="btn" type="button" id="btn-sync-xs3m-data" style="flex:1">⟳ Chỉ XS 3 Miền</button>
+          </div>
+          <h3>Trạng thái nguồn gần nhất</h3>
+          <div class="row" id="source-status-pills" style="gap:6px"></div>
+
+          <label class="fl" for="custom-proxy">Custom Proxy URL (tùy chọn — ví dụ Cloudflare Worker riêng)</label>
+          <div class="row">
+            <input type="url" id="custom-proxy" placeholder="https://your-worker.workers.dev/?url=" style="flex:1" />
+            <button class="btn sm primary" type="button" id="btn-save-proxy">Lưu</button>
+          </div>
+          <div class="tiny muted" style="margin-top:4px">Nếu nhập, app sẽ ưu tiên gọi qua proxy này trước các proxy công cộng.</div>
+
+          <div class="row" style="margin-top:10px">
+            <a class="btn sm" href="https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-655" target="_blank" rel="noopener" style="flex:1">🌐 Power 6/55</a>
+            <a class="btn sm" href="https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-645" target="_blank" rel="noopener" style="flex:1">🌐 Mega 6/45</a>
+          </div>
+          <h3>Nhật ký đồng bộ chi tiết</h3>
           <div class="logbox" id="sync-log"></div>
         </div>
 
@@ -659,15 +986,16 @@
         <div class="card">
           <h2>Dọn dữ liệu</h2>
           <button class="btn danger block" type="button" id="btn-reset">Xoá toàn bộ dữ liệu trên máy &amp; nạp lại dữ liệu ban đầu</button>
-          <div class="tiny muted" style="margin-top:8px">Dữ liệu ban đầu gồm các kỳ quay thật đã đối chiếu ngày 05/12/2026. Nguồn kết quả chính thức: vietlott.vn. Mọi phân tích chỉ để tham khảo; xổ số là ngẫu nhiên.</div>
+          <div class="tiny muted" style="margin-top:8px">Dữ liệu ban đầu gồm các kỳ quay Vietlott đến 05/12/2026 và XS 3 Miền ngày 06/12/2026. Mọi phân tích chỉ để tham khảo; xổ số là ngẫu nhiên.</div>
         </div>
       </section>
     </div>
 
-    <!-- Bottom Navigation Bar (Full Visible Labels + Safe Area) -->
+    <!-- Bottom Navigation Bar (5 Tabs) -->
     <nav class="bottom">
       <div class="bottom-in">
-        <button type="button" data-tab="results" class="on"><span class="ic">🏆</span><span>Kết quả</span></button>
+        <button type="button" data-tab="results" class="on"><span class="ic">🏆</span><span>Vietlott</span></button>
+        <button type="button" data-tab="xs3m"><span class="ic">🎱</span><span>XS 3 Miền</span></button>
         <button type="button" data-tab="analytics"><span class="ic">📊</span><span>Phân tích</span></button>
         <button type="button" data-tab="sms"><span class="ic">✉️</span><span>SMS 9969</span></button>
         <button type="button" data-tab="data"><span class="ic">⚙️</span><span>Dữ liệu</span></button>
@@ -687,14 +1015,33 @@
 
     <script>
     'use strict';
-    /* ================= CONFIG & SEED (real, cross-checked 05/12/2026) ================= */
+    /* ================= CONFIG & SEED ================= */
     var PRICE = 10000, MAX_SETS = 6;
     var MODES = {
-      power: { key:'power', code:'655', name:'Power 6/55', max:55, special:true, days:[2,4,6],
-               url:'https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-655' },
-      mega:  { key:'mega',  code:'645', name:'Mega 6/45',  max:45, special:false, days:[3,5,0],
-               url:'https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-645' }
+      power: {
+        key:'power', code:'655', name:'Power 6/55', max:55, special:true, days:[2,4,6],
+        rss:'https://xskt.com.vn/rss-feed/power-655.rss',
+        url:'https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-655',
+        fallback:'https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/power-6x55.html'
+      },
+      mega: {
+        key:'mega', code:'645', name:'Mega 6/45', max:45, special:false, days:[3,5,0],
+        rss:'https://xskt.com.vn/rss-feed/mega-645.rss',
+        url:'https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-645',
+        fallback:'https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/mega-6x45.html'
+      }
     };
+    var XS_REGIONS = {
+      mb: { key:'mb', name:'Miền Bắc', time:'18:15', rss:'https://xskt.com.vn/rss-feed/mien-bac-xsmb.rss', hasG8:false },
+      mt: { key:'mt', name:'Miền Trung', time:'17:15', rss:'https://xskt.com.vn/rss-feed/mien-trung-xsmt.rss', hasG8:true },
+      mn: { key:'mn', name:'Miền Nam', time:'16:15', rss:'https://xskt.com.vn/rss-feed/mien-nam-xsmn.rss', hasG8:true }
+    };
+    var PUBLIC_PROXIES = [
+      { name:'allorigins', build:function(u){ return 'https://api.allorigins.win/raw?url='+encodeURIComponent(u); } },
+      { name:'corsproxy',  build:function(u){ return 'https://corsproxy.io/?'+encodeURIComponent(u); } },
+      { name:'codetabs',   build:function(u){ return 'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u); } }
+    ];
+
     var SEED = {
       power: [
         {id:'01433', date:'2026-12-05', numbers:[8,11,17,21,25,50], special:38, jp1:63338488500, jp2:3347893100},
@@ -719,29 +1066,129 @@
         {id:'01588', date:'2026-11-13', numbers:[1,7,15,19,31,33], special:null, jp1:19775734000, jp2:null}
       ]
     };
-    var LS = { power:'vietlott_sms9969_power_v3', mega:'vietlott_sms9969_mega_v3',
-               saved:'vietlott_sms9969_saved_v3', meta:'vietlott_sms9969_meta_v3', log:'vietlott_sms9969_log_v3' };
+
+    var XS3M_SEED = {
+      mb: [
+        {
+          date:'2026-12-06', source:'Dữ liệu chuẩn 06/12/2026',
+          stations:[{
+            name:'Miền Bắc (Thái Bình)',
+            prizes:{
+              db:['28649'], g1:['58553'], g2:['46940','46843'],
+              g3:['23643','85597','55704','06459','27849','49071'],
+              g4:['2739','2275','3327','9156'],
+              g5:['6642','4782','6631','2648','1201','0222'],
+              g6:['238','419','097'],
+              g7:['81','04','97','05']
+            }
+          }]
+        }
+      ],
+      mt: [
+        {
+          date:'2026-12-06', source:'Dữ liệu chuẩn 06/12/2026',
+          stations:[
+            {
+              name:'Khánh Hòa',
+              prizes:{
+                db:['799429'], g1:['24446'], g2:['50549'], g3:['80489','62892'],
+                g4:['43592','39776','40220','35339','78981','25788','01214'],
+                g5:['2827'], g6:['6685','2883','9219'], g7:['376'], g8:['95']
+              }
+            },
+            {
+              name:'Kon Tum',
+              prizes:{
+                db:['317309'], g1:['41497'], g2:['58392'], g3:['99930','85340'],
+                g4:['47702','92378','84877','49498','01367','01077','45384'],
+                g5:['6500'], g6:['9315','6784','4192'], g7:['566'], g8:['58']
+              }
+            },
+            {
+              name:'Thừa Thiên Huế',
+              prizes:{
+                db:['779390'], g1:['69975'], g2:['54375'], g3:['79913','07479'],
+                g4:['74761','20765','51249','11765','99488','93154','32426'],
+                g5:['6610'], g6:['0348','6114','7317'], g7:['656'], g8:['38']
+              }
+            }
+          ]
+        }
+      ],
+      mn: [
+        {
+          date:'2026-12-06', source:'Dữ liệu chuẩn 06/12/2026',
+          stations:[
+            {
+              name:'Tiền Giang',
+              prizes:{
+                db:['130468'], g1:['45895'], g2:['62231'], g3:['64627','24989'],
+                g4:['61590','39106','31602','95584','65392','59355','58626'],
+                g5:['5691'], g6:['6181','0805','4497'], g7:['415'], g8:['18']
+              }
+            },
+            {
+              name:'Kiên Giang',
+              prizes:{
+                db:['396375'], g1:['97179'], g2:['45464'], g3:['35385','12522'],
+                g4:['27388','24990','41950','27253','04190','15944','45282'],
+                g5:['4221'], g6:['9332','8888','9749'], g7:['389'], g8:['60']
+              }
+            },
+            {
+              name:'Đà Lạt',
+              prizes:{
+                db:['719084'], g1:['18997'], g2:['16409'], g3:['13796','88948'],
+                g4:['25964','70991','33788','70254','46960','10097','27976'],
+                g5:['1209'], g6:['4753','1965','2624'], g7:['307'], g8:['45']
+              }
+            }
+          ]
+        }
+      ]
+    };
+
+    var LS = {
+      power:'vietlott_sms9969_power_v3',
+      mega:'vietlott_sms9969_mega_v3',
+      xs3m:'vietlott_sms9969_xs3m_v2',
+      saved:'vietlott_sms9969_saved_v3',
+      meta:'vietlott_sms9969_meta_v3',
+      log:'vietlott_sms9969_log_v3'
+    };
     var WD = ['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
 
     /* ================= STATE ================= */
     var state = {
       mode:'power', tab:'results',
       draws:{ power:[], mega:[] },
+      xs3m:{ mb:[], mt:[], mn:[] },
+      xsRegion:'mb', xsDate:null, xsStation:'ALL', xsCheckVal:'', xsAdviceSalt:0, xsLastAdviceText:'',
       saved:[], meta:{}, log:[],
       win:20, targetDate:null,
       pins:[], curSet:[], cart:[], k:1,
-      histShown:8, stats:null, quickSet:null
+      histShown:8, stats:null, dailySalt:0
     };
 
     /* ================= HELPERS ================= */
     function $(id){ return document.getElementById(id); }
     function pad(n){ return (n<10?'0':'')+n; }
+    function pad5(n){ var s=String(n); while(s.length<5) s='0'+s; return s; }
     function fmtMoney(n){ return n==null ? '' : String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.') + 'đ'; }
     function fmtDate(iso){ if(!iso) return ''; var p=iso.split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
     function weekdayOf(iso){ return new Date(iso+'T12:00:00').getDay(); }
     function weekdayName(iso){ return WD[weekdayOf(iso)]; }
     function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
-    function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('on');},2400); }
+    function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('on');},2600); }
+    function getVNNow(){
+      var now = new Date();
+      var utcMs = now.getTime() + now.getTimezoneOffset()*60000;
+      return new Date(utcMs + 7*3600000);
+    }
+    function vnTodayISO(){
+      var d = getVNNow();
+      return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+    }
     function todayISO(){ var d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
     function drawKey(d){ return d.date+'|'+d.numbers.join('-'); }
     function sortDraws(a){ return a.sort(function(x,y){ return x.date<y.date?1:(x.date>y.date?-1:(y.id<x.id?1:-1)); }); }
@@ -777,16 +1224,27 @@
         });
         state.draws[m]=sortDraws(out).slice(0,400);
       });
+      var rawXs=null; try{ rawXs=localStorage.getItem(LS.xs3m); }catch(e){}
+      var parsedXs={}; if(rawXs){ try{ parsedXs=JSON.parse(rawXs)||{}; }catch(e){ parsedXs={}; } }
+      ['mb','mt','mn'].forEach(function(r){
+        var list = Array.isArray(parsedXs[r]) ? parsedXs[r] : [];
+        var byDate = {};
+        XS3M_SEED[r].forEach(function(item){ byDate[item.date] = item; });
+        list.forEach(function(item){ if(item && item.date && Array.isArray(item.stations) && item.stations.length) byDate[item.date] = item; });
+        state.xs3m[r] = Object.keys(byDate).sort().reverse().slice(0, 14).map(function(k){ return byDate[k]; });
+      });
       try{ state.saved=JSON.parse(localStorage.getItem(LS.saved)||'[]')||[]; }catch(e){ state.saved=[]; }
       try{ state.meta=JSON.parse(localStorage.getItem(LS.meta)||'{}')||{}; }catch(e){ state.meta={}; }
       try{ state.log=JSON.parse(localStorage.getItem(LS.log)||'[]')||[]; }catch(e){ state.log=[]; }
+      if(!state.meta.sources) state.meta.sources = {};
     }
     function saveDraws(m){ try{ localStorage.setItem(LS[m], JSON.stringify(state.draws[m])); }catch(e){} }
+    function saveXs3m(){ try{ localStorage.setItem(LS.xs3m, JSON.stringify(state.xs3m)); }catch(e){} }
     function saveSaved(){ try{ localStorage.setItem(LS.saved, JSON.stringify(state.saved)); }catch(e){} }
     function saveMeta(){ try{ localStorage.setItem(LS.meta, JSON.stringify(state.meta)); }catch(e){} }
     function addLog(msg){
-      var d=new Date(), line=pad(d.getHours())+':'+pad(d.getMinutes())+' '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+' — '+msg;
-      state.log.unshift(line); state.log=state.log.slice(0,30);
+      var d=getVNNow(), line=pad(d.getHours())+':'+pad(d.getMinutes())+' '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+' — '+msg;
+      state.log.unshift(line); state.log=state.log.slice(0,50);
       try{ localStorage.setItem(LS.log, JSON.stringify(state.log)); }catch(e){}
       renderLog();
     }
@@ -818,19 +1276,91 @@
       if(latest && /^\d+$/.test(latest.id)) return pad5(parseInt(latest.id,10)+1);
       return 'kỳ tới';
     }
-    function pad5(n){ var s=String(n); while(s.length<5) s='0'+s; return s; }
 
-    /* ================= SYNC ================= */
+    /* ================= MULTI-SOURCE WATERFALL SYNC ================= */
     function fetchTimeout(url, ms){
       return new Promise(function(resolve, reject){
         var ctl = ('AbortController' in window) ? new AbortController() : null;
-        var timer=setTimeout(function(){ if(ctl) ctl.abort(); reject(new Error('timeout')); }, ms||12000);
+        var timer=setTimeout(function(){ if(ctl) ctl.abort(); reject(new Error('timeout')); }, ms||9000);
         fetch(url, ctl?{signal:ctl.signal}:{}).then(function(r){
-          clearTimeout(timer); if(!r.ok) throw new Error('HTTP '+r.status); return r.text();
-        }).then(resolve, reject);
+          clearTimeout(timer);
+          if(!r.ok) throw new Error('HTTP '+r.status);
+          return r.text();
+        }).then(resolve, function(err){ clearTimeout(timer); reject(err); });
       });
     }
-    function parseVietlott(html, mode){
+    function getProxyList(){
+      var list = [];
+      var custom = (state.meta.customProxy||'').trim();
+      if(custom){
+        list.push({ name:'CustomProxy', build:function(u){ return custom + encodeURIComponent(u); } });
+      }
+      return list.concat(PUBLIC_PROXIES);
+    }
+
+    /* ---- Vietlott Parsers (JSON rss2json / XML RSS / HTML Table) ---- */
+    function extractDateFromText(txt){
+      var m = txt.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if(m) return m[3]+'-'+pad(+m[2])+'-'+pad(+m[1]);
+      var m2 = txt.match(/(\d{1,2})\/(\d{1,2})\b/);
+      if(m2){
+        var vn = getVNNow(), yr = vn.getFullYear();
+        if(+m2[2]===12 && vn.getMonth()===0) yr--;
+        return yr+'-'+pad(+m2[2])+'-'+pad(+m2[1]);
+      }
+      return null;
+    }
+    function parseVietlottRssItem(title, desc, mode){
+      var cfg = MODES[mode];
+      var full = (title||'') + ' ' + (desc||'');
+      var iso = extractDateFromText(full);
+      if(!iso) return null;
+      var idM = full.match(/(?:kỳ|#|QSMT)\s*#?\s*(\d{5})/i);
+      var clean = (desc||'')
+        .replace(/<[^>]+>/g,' ')
+        .replace(/\d{1,2}\/\d{1,2}(?:\/\d{4})?/g,' ')
+        .replace(/[\d]{1,3}(?:[.,][\d]{3}){2,}/g,' ');
+      var nums = [];
+      var mNums = clean.match(/\b\d{2}\b/g) || clean.match(/\b\d{1,2}\b/g) || [];
+      for(var i=0;i<mNums.length;i++){
+        var v = parseInt(mNums[i], 10);
+        if(v>=1 && v<=cfg.max) nums.push(v);
+      }
+      if(nums.length < (cfg.special?7:6)) return null;
+      var main = nums.slice(0,6), sp = cfg.special ? nums[6] : null;
+      var money = ((desc||'').match(/[\d]{1,3}(?:[.,][\d]{3}){2,}/g)||[])
+        .map(function(s){ return parseInt(s.replace(/[.,]/g,''),10); })
+        .filter(function(v){ return v>=100000000; });
+      var d = { id: idM ? idM[1] : '', date:iso, numbers:main, special:sp, jp1:money[0]||null, jp2:money[1]||null };
+      return validDraw(d, mode) ? d : null;
+    }
+    function parseVietlottRss2Json(text, mode){
+      var out=[], seen={};
+      try{
+        var j = JSON.parse(text);
+        if(!j || !Array.isArray(j.items)) return [];
+        j.items.forEach(function(it){
+          var d = parseVietlottRssItem(it.title, it.description || it.content, mode);
+          if(d && !seen[drawKey(d)]){ seen[drawKey(d)]=1; out.push(d); }
+        });
+      }catch(e){}
+      return out;
+    }
+    function parseVietlottRssXml(xmlText, mode){
+      var out=[], seen={};
+      try{
+        var doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+        var items = doc.querySelectorAll('item');
+        for(var i=0;i<items.length;i++){
+          var title = (items[i].querySelector('title')||{}).textContent || '';
+          var desc  = (items[i].querySelector('description')||{}).textContent || '';
+          var d = parseVietlottRssItem(title, desc, mode);
+          if(d && !seen[drawKey(d)]){ seen[drawKey(d)]=1; out.push(d); }
+        }
+      }catch(e){}
+      return out;
+    }
+    function parseVietlottHtml(html, mode){
       var cfg=MODES[mode], out=[], seen={};
       function push(id, iso, nums, jp1, jp2){
         if(nums.length < (cfg.special?7:6)) return;
@@ -841,36 +1371,228 @@
       }
       try{
         var doc=new DOMParser().parseFromString(html,'text/html');
-        var rows=doc.querySelectorAll('tr');
+        var rows=doc.querySelectorAll('tr, .box_kqxs, .kqxs');
         for(var i=0;i<rows.length;i++){
           var tr=rows[i], txt=tr.textContent||'';
           var dm=txt.match(/(\d{2})\/(\d{2})\/(\d{4})/); if(!dm) continue;
           var iso=dm[3]+'-'+dm[2]+'-'+dm[1];
           var im=txt.match(/#?\s?(\d{5})\b/);
-          var nums=[], els=tr.querySelectorAll('.bong_tron,.ball,span,td div');
-          for(var j=0;j<els.length;j++){ var t=(els[j].textContent||'').trim(); if(/^\d{1,2}$/.test(t)){ var v=parseInt(t,10); if(v>=1&&v<=cfg.max) nums.push(v); } }
+          var nums=[], els=tr.querySelectorAll('.bong_tron,.ball,.bool,span,td div,li');
+          for(var j=0;j<els.length;j++){
+            var t=(els[j].textContent||'').trim();
+            if(/^\d{1,2}$/.test(t)){ var v=parseInt(t,10); if(v>=1&&v<=cfg.max) nums.push(v); }
+          }
           if(nums.length < (cfg.special?7:6)){
             var cleaned=txt.replace(/\d{2}\/\d{2}\/\d{4}/g,' ').replace(/#?\s?\d{5}\b/g,' ');
-            var mm=cleaned.match(/\b\d{1,2}\b/g); if(mm) nums=mm.map(Number).filter(function(v){return v>=1&&v<=cfg.max;});
+            var mm=cleaned.match(/\b\d{1,2}\b/g);
+            if(mm) nums=mm.map(Number).filter(function(v){return v>=1&&v<=cfg.max;});
           }
-          var money=(txt.match(/[\d]{1,3}(?:\.[\d]{3}){2,}/g)||[]).map(function(s){ return parseInt(s.replace(/\./g,''),10); })
+          var money=(txt.match(/[\d]{1,3}(?:[.,][\d]{3}){2,}/g)||[]).map(function(s){ return parseInt(s.replace(/[.,]/g,''),10); })
                      .filter(function(v){ return v>=100000000; });
           push(im?im[1]:null, iso, nums, money[0]||null, money[1]||null);
         }
       }catch(e){}
       return out;
     }
+
     function mergeDraws(mode, fresh){
-      var seen={}, out=[], added=0;
-      state.draws[mode].concat(fresh).forEach(function(d){
-        var k=drawKey(d); if(seen[k]) return; seen[k]=1; out.push(d);
+      var byDate={}, out=[], added=0;
+      state.draws[mode].forEach(function(d){ byDate[d.date]=d; });
+      fresh.forEach(function(d){
+        d.numbers = d.numbers.slice().sort(function(a,b){return a-b;});
+        if(!byDate[d.date]){
+          byDate[d.date] = d;
+          added++;
+        } else {
+          // Fill missing id/jp if newer source has it
+          var ex = byDate[d.date];
+          if(!ex.id && d.id) ex.id = d.id;
+          if(!ex.jp1 && d.jp1) ex.jp1 = d.jp1;
+          if(!ex.jp2 && d.jp2) ex.jp2 = d.jp2;
+        }
       });
-      added = out.length - state.draws[mode].length;
-      state.draws[mode]=sortDraws(out).slice(0,400);
+      out = Object.keys(byDate).map(function(k){ return byDate[k]; });
+      state.draws[mode] = sortDraws(out).slice(0,400);
       saveDraws(mode);
       return added;
     }
-    var syncing=false;
+
+    function syncVietlottMode(mode){
+      var cfg = MODES[mode], proxies = getProxyList();
+      var candidates = [];
+      // 1. xskt.com.vn RSS via rss2json (nhanh & ổn định nhất)
+      candidates.push({
+        label:'xskt.com.vn (rss2json)',
+        url:'https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(cfg.rss),
+        parse:function(t){ return parseVietlottRss2Json(t, mode); }
+      });
+      // 2. xskt.com.vn RSS raw qua các CORS proxy
+      proxies.forEach(function(p){
+        candidates.push({
+          label:'xskt.com.vn RSS ('+p.name+')',
+          url:p.build(cfg.rss),
+          parse:function(t){ return parseVietlottRssXml(t, mode); }
+        });
+      });
+      // 3. Trang chủ chính thức vietlott.vn qua các CORS proxy
+      proxies.forEach(function(p){
+        candidates.push({
+          label:'vietlott.vn ('+p.name+')',
+          url:p.build(cfg.url),
+          parse:function(t){ return parseVietlottHtml(t, mode); }
+        });
+      });
+      // 4. Dự phòng minhngoc.net.vn qua proxy
+      proxies.slice(0,2).forEach(function(p){
+        candidates.push({
+          label:'minhngoc.net.vn ('+p.name+')',
+          url:p.build(cfg.fallback),
+          parse:function(t){ return parseVietlottHtml(t, mode); }
+        });
+      });
+
+      var idx = 0;
+      function tryNext(){
+        if(idx >= candidates.length){
+          state.meta.sources[mode] = { ok:false, label:'Tất cả nguồn đều lỗi/timeout', time:Date.now() };
+          return Promise.resolve({ ok:false, added:0, source:null });
+        }
+        var c = candidates[idx++];
+        return fetchTimeout(c.url, 9000).then(function(txt){
+          var fresh = c.parse(txt);
+          if(!fresh || !fresh.length) throw new Error('empty');
+          var added = mergeDraws(mode, fresh);
+          state.meta.sources[mode] = { ok:true, label:c.label, time:Date.now() };
+          return { ok:true, added:added, source:c.label };
+        }).catch(function(){
+          return tryNext();
+        });
+      }
+      return tryNext();
+    }
+
+    /* ---- XS 3 Miền Parsers (rss2json / XML RSS) ---- */
+    function parseXsPrizesBlock(text, hasG8){
+      var prizes = { db:[], g1:[], g2:[], g3:[], g4:[], g5:[], g6:[], g7:[] };
+      if(hasG8) prizes.g8 = [];
+      var clean = (text||'').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, ' ').replace(/\r/g, '');
+      // Normalize inline labels like "ĐB: 12345 1: 67890"
+      var tokens = clean.replace(/(ĐB|DB|Giải\s*ĐB|G\.?\s*[1-8]|\b[1-8]\s*:)/gi, '\n$1').split('\n');
+      tokens.forEach(function(line){
+        var l = line.trim(); if(!l) return;
+        var m = l.match(/^(?:Giải\s*)?(ĐB|DB|G\.?\s*[1-8]|[1-8])\s*[:.\-]?\s*(.+)$/i);
+        if(!m) return;
+        var keyRaw = m[1].toUpperCase().replace(/[^A-Z0-9Đ]/g,'');
+        var key = (keyRaw==='ĐB'||keyRaw==='DB') ? 'db' : ('g'+keyRaw.replace('G',''));
+        if(!prizes[key]) return;
+        var nums = m[2].match(/\d{2,6}/g);
+        if(nums && nums.length) prizes[key] = nums;
+      });
+      return prizes.db.length ? prizes : null;
+    }
+    function parseXsItem(title, desc, region){
+      var cfg = XS_REGIONS[region];
+      var iso = extractDateFromText((title||'')+' '+(desc||''));
+      if(!iso) return null;
+      var text = (desc||'').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g,' ').trim();
+      var stations = [];
+      if(region === 'mb'){
+        var p = parseXsPrizesBlock(text, false);
+        if(p) stations.push({ name:'Miền Bắc', prizes:p });
+      } else {
+        // Split by [Province] headers e.g. [Tiền Giang] ... [Kiên Giang] ...
+        var parts = text.split(/\[([^\]]+)\]/);
+        if(parts.length >= 3){
+          for(var i=1;i<parts.length;i+=2){
+            var stName = parts[i].trim();
+            var stBody = parts[i+1] || '';
+            var pr = parseXsPrizesBlock(stBody, true);
+            if(pr) stations.push({ name:stName, prizes:pr });
+          }
+        } else {
+          // Fallback: single block
+          var pr2 = parseXsPrizesBlock(text, true);
+          if(pr2) stations.push({ name:cfg.name, prizes:pr2 });
+        }
+      }
+      return stations.length ? { date:iso, stations:stations } : null;
+    }
+    function parseXsRss2Json(text, region){
+      var out = [];
+      try{
+        var j = JSON.parse(text);
+        if(!j || !Array.isArray(j.items)) return [];
+        j.items.forEach(function(it){
+          var item = parseXsItem(it.title, it.description || it.content, region);
+          if(item) out.push(item);
+        });
+      }catch(e){}
+      return out;
+    }
+    function parseXsRssXml(xmlText, region){
+      var out = [];
+      try{
+        var doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+        var items = doc.querySelectorAll('item');
+        for(var i=0;i<items.length;i++){
+          var title = (items[i].querySelector('title')||{}).textContent || '';
+          var desc  = (items[i].querySelector('description')||{}).textContent || '';
+          var item = parseXsItem(title, desc, region);
+          if(item) out.push(item);
+        }
+      }catch(e){}
+      return out;
+    }
+    function mergeXs3m(region, fresh, sourceLabel){
+      var byDate = {}, added = 0;
+      state.xs3m[region].forEach(function(d){ byDate[d.date] = d; });
+      fresh.forEach(function(d){
+        d.source = sourceLabel;
+        if(!byDate[d.date] || byDate[d.date].source === 'Dữ liệu mẫu trên máy') added++;
+        byDate[d.date] = d;
+      });
+      state.xs3m[region] = Object.keys(byDate).sort().reverse().slice(0, 14).map(function(k){ return byDate[k]; });
+      saveXs3m();
+      return added;
+    }
+    function syncXsRegion(region){
+      var cfg = XS_REGIONS[region], proxies = getProxyList();
+      var candidates = [
+        {
+          label:'xskt.com.vn (rss2json)',
+          url:'https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(cfg.rss),
+          parse:function(t){ return parseXsRss2Json(t, region); }
+        }
+      ];
+      proxies.forEach(function(p){
+        candidates.push({
+          label:'xskt.com.vn RSS ('+p.name+')',
+          url:p.build(cfg.rss),
+          parse:function(t){ return parseXsRssXml(t, region); }
+        });
+      });
+
+      var idx = 0;
+      function tryNext(){
+        if(idx >= candidates.length){
+          state.meta.sources['xs_'+region] = { ok:false, label:'Lỗi kết nối', time:Date.now() };
+          return Promise.resolve({ ok:false, added:0, source:null });
+        }
+        var c = candidates[idx++];
+        return fetchTimeout(c.url, 9000).then(function(txt){
+          var fresh = c.parse(txt);
+          if(!fresh || !fresh.length) throw new Error('empty');
+          var added = mergeXs3m(region, fresh, c.label);
+          state.meta.sources['xs_'+region] = { ok:true, label:c.label, time:Date.now() };
+          return { ok:true, added:added, source:c.label };
+        }).catch(function(){
+          return tryNext();
+        });
+      }
+      return tryNext();
+    }
+
+    var syncing = false, syncingXs = false;
     function setSyncUI(stateName, label, timeText){
       var dot=$('sync-dot'); dot.className='dot'+(stateName==='busy'?' busy':(stateName==='err'?' err':''));
       if(label!=null) $('sync-label').textContent=label;
@@ -881,40 +1603,99 @@
       var d=new Date(t);
       return pad(d.getHours())+':'+pad(d.getMinutes())+' '+pad(d.getDate())+'/'+pad(d.getMonth()+1);
     }
-    function syncAll(manual){
-      if(syncing) return; syncing=true;
-      setSyncUI('busy','Đang tải kết quả…', null);
-      var modes=['power','mega'], results={};
-      var chain=Promise.resolve();
-      modes.forEach(function(m){
-        chain=chain.then(function(){ return syncMode(m).then(function(r){ results[m]=r; }); });
-      });
-      chain.then(function(){
-        syncing=false;
-        var ok=modes.filter(function(m){return results[m].ok;});
-        if(ok.length){
-          state.meta.lastSync=Date.now(); saveMeta();
-          setSyncUI('ok', ok.length===2?'Đã cập nhật mới nhất':'Cập nhật '+ok.map(function(m){return MODES[m].name;}).join(', '), lastSyncText());
-          addLog('Đồng bộ OK: '+modes.map(function(m){return MODES[m].name+' +'+results[m].added+' kỳ';}).join(' • '));
+
+    function syncXs3m(manual, isAuto1845){
+      if(syncingXs) return Promise.resolve(false);
+      syncingXs = true;
+      if(manual) setSyncUI('busy', 'Đang tải XS 3 Miền…', null);
+      var regs = ['mb','mt','mn'];
+      return Promise.all(regs.map(function(r){ return syncXsRegion(r); })).then(function(res){
+        syncingXs = false;
+        var okRegs = regs.filter(function(r,i){ return res[i].ok; });
+        if(okRegs.length){
+          state.meta.lastXsSync = Date.now();
+          if(isAuto1845) state.meta.lastXs3mAutoDate = vnTodayISO();
+          saveMeta();
+          var detail = regs.map(function(r,i){ return XS_REGIONS[r].name+(res[i].ok?' OK ('+res[i].source+')':' Lỗi'); }).join(' • ');
+          addLog((isAuto1845?'[Tự động 18:45] ':'')+'XS 3 Miền: '+detail);
+          if(isAuto1845) toast('🔔 Đã tự động cập nhật kết quả XS 3 Miền 18:45!');
+          else if(manual) toast('Đã cập nhật XS 3 Miền ('+okRegs.length+'/3 miền)');
+          if(manual) setSyncUI('ok', 'Đã cập nhật XS 3 Miền', lastSyncText());
         } else {
-          setSyncUI('err','Đang xem dữ liệu đã lưu', lastSyncText());
-          addLog('Đồng bộ THẤT BẠI: trình duyệt chặn tải trực tiếp từ vietlott.vn (CORS) hoặc mất mạng. Đang hiển thị kết quả đã lưu gần nhất.');
-          if(manual) toast('Không tải được kết quả mới — kiểm tra mạng rồi thử lại');
+          addLog('XS 3 Miền: Không tải được từ các nguồn RSS/Proxy, đang hiển thị dữ liệu đã lưu.');
+          if(manual){
+            setSyncUI('err', 'XS 3 Miền: dùng dữ liệu đã lưu', lastSyncText());
+            toast('Không tải được XS 3 Miền — đang hiển thị dữ liệu đã lưu');
+          }
+        }
+        renderXs3m();
+        renderSourceStatus();
+        return okRegs.length > 0;
+      });
+    }
+
+    function syncAll(manual){
+      if(syncing) return;
+      syncing = true;
+      setSyncUI('busy', 'Đang đồng bộ đa nguồn…', null);
+      Promise.all([
+        syncVietlottMode('power'),
+        syncVietlottMode('mega'),
+        syncXs3m(false, false)
+      ]).then(function(res){
+        syncing = false;
+        var rP = res[0], rM = res[1], xsOk = res[2];
+        var okCount = (rP.ok?1:0) + (rM.ok?1:0);
+        if(okCount > 0 || xsOk){
+          state.meta.lastSync = Date.now();
+          saveMeta();
+          var lbl = okCount===2 ? ('Vietlott OK ('+rP.source+')') : (okCount===1 ? 'Cập nhật 1 phần Vietlott' : 'Đã cập nhật XS 3 Miền');
+          setSyncUI('ok', lbl, lastSyncText());
+          addLog('Vietlott: Power '+(rP.ok?('+'+rP.added+' kỳ ['+rP.source+']'):'Lỗi')+' • Mega '+(rM.ok?('+'+rM.added+' kỳ ['+rM.source+']'):'Lỗi'));
+          if(manual) toast('Đồng bộ hoàn tất!');
+        } else {
+          setSyncUI('err', 'Đang xem dữ liệu đã lưu', lastSyncText());
+          addLog('Đồng bộ đa nguồn thất bại (mất mạng hoặc proxy đang bận). Đang hiển thị dữ liệu đã lưu.');
+          if(manual) toast('Không tải được dữ liệu mới — kiểm tra mạng rồi thử lại');
         }
         renderAll();
       });
     }
-    function syncMode(mode){
-      var cfg=MODES[mode];
-      return fetchTimeout(cfg.url, 15000).then(function(html){
-        var fresh=parseVietlott(html, mode);
-        if(!fresh.length) throw new Error('no data');
-        var added=mergeDraws(mode, fresh);
-        return { ok:true, added:added };
-      }).catch(function(){ return { ok:false, added:0 }; });
+
+    /* ================= 18:45 UTC+7 AUTO SCHEDULER ================= */
+    function checkAuto1845(){
+      var vn = getVNNow();
+      var today = vnTodayISO();
+      var mins = vn.getHours()*60 + vn.getMinutes();
+      var targetMins = 18*60 + 45; // 18:45
+      if(mins >= targetMins && state.meta.lastXs3mAutoDate !== today){
+        state.meta.lastXs3mAutoDate = today;
+        saveMeta();
+        syncXs3m(false, true);
+      }
+    }
+    function tickVNClock(){
+      var vn = getVNNow();
+      var clk = $('vn-clock');
+      if(clk) clk.textContent = pad(vn.getHours())+':'+pad(vn.getMinutes())+':'+pad(vn.getSeconds())+' ('+pad(vn.getDate())+'/'+pad(vn.getMonth()+1)+')';
+      var stEl = $('xs3m-auto-status');
+      if(!stEl) return;
+      var today = vnTodayISO();
+      var target = new Date(vn.getFullYear(), vn.getMonth(), vn.getDate(), 18, 45, 0);
+      var diff = target.getTime() - vn.getTime();
+      if(diff > 0){
+        var s = Math.floor(diff/1000), hh = Math.floor(s/3600), mm = Math.floor((s%3600)/60), ss = s%60;
+        stEl.innerHTML = 'Còn <b class="countdown">'+pad(hh)+':'+pad(mm)+':'+pad(ss)+'</b> đến giờ tự động cập nhật 18:45 hôm nay.';
+      } else {
+        if(state.meta.lastXs3mAutoDate === today){
+          stEl.innerHTML = '<span class="ok-text">✓ Đã kích hoạt tự động cập nhật sau 18:45 hôm nay.</span>';
+        } else {
+          stEl.innerHTML = 'Đã qua 18:45 hôm nay — đang chờ đồng bộ tự động…';
+        }
+      }
     }
 
-    /* ================= RENDER: RESULTS ================= */
+    /* ================= RENDER: RESULTS (VIETLOTT) ================= */
     function renderNext(){
       var mode=state.mode, nd=nextDraw(mode), iso=isoOf(nd);
       $('next-ky').textContent='Kỳ #'+nextId(mode);
@@ -936,6 +1717,9 @@
         $('latest-jp').innerHTML='<div class="small muted">Chưa tải được dữ liệu. Hãy bấm ⟳ cập nhật hoặc nhập thủ công ở cuối trang.</div>';
         $('latest-src').textContent=''; return;
       }
+      var srcInfo = state.meta.sources && state.meta.sources[mode] && state.meta.sources[mode].ok
+        ? state.meta.sources[mode].label
+        : 'dữ liệu trên máy';
       $('latest-title').textContent=MODES[mode].name+' — Kỳ #'+d.id;
       $('latest-when').textContent=weekdayName(d.date)+' '+fmtDate(d.date)+' • 18:00';
       $('latest-balls').innerHTML=ballsHTML(d.numbers, mode, d.special);
@@ -943,7 +1727,7 @@
       if(d.jp1!=null) jp+='<div class="jp">Jackpot'+(mode==='power'?' 1':'')+': '+fmtMoney(d.jp1)+'</div>';
       if(mode==='power'&&d.jp2!=null) jp+='<div style="margin-top:4px"><span class="jp2">Jackpot 2: '+fmtMoney(d.jp2)+'</span></div>';
       $('latest-jp').innerHTML=jp;
-      $('latest-src').textContent='Nguồn: vietlott.vn / dữ liệu trên máy • '+lastSyncText()+' • Đã có: '+list.length+' kỳ';
+      $('latest-src').textContent='Nguồn: '+srcInfo+' • '+lastSyncText()+' • Đã có: '+list.length+' kỳ';
     }
     function renderHistory(){
       var mode=state.mode, list=state.draws[mode];
@@ -994,6 +1778,292 @@
         (MODES[mode].special?(' • Số đặc biệt: '+(sp==null?'chưa nhập':(spHit?'trùng ✓':'không trùng'))):'')+
         '</div><div style="margin-top:4px"><b>'+prize+'</b></div>'+
         '<div class="tiny muted">Đối chiếu với kỳ #'+esc(d.id)+' ngày '+fmtDate(d.date)+'.</div>';
+    }
+
+    /* ================= RENDER: XS 3 MIỀN ================= */
+    function analyzeXsRegion(region, dayObj){
+      if(!dayObj || !dayObj.stations || !dayObj.stations.length) return null;
+      var order = XS_REGIONS[region].hasG8
+        ? ['db','g1','g2','g3','g4','g5','g6','g7','g8']
+        : ['db','g1','g2','g3','g4','g5','g6','g7'];
+      var freq = {}, headCnt = [0,0,0,0,0,0,0,0,0,0], tailCnt = [0,0,0,0,0,0,0,0,0,0];
+      var dbList = [];
+      dayObj.stations.forEach(function(st){
+        order.forEach(function(k){
+          var arr = (st.prizes && st.prizes[k]) || [];
+          arr.forEach(function(num){
+            if(num.length >= 2){
+              var l2 = num.slice(-2);
+              freq[l2] = (freq[l2]||0) + 1;
+              var h = parseInt(l2[0],10), t = parseInt(l2[1],10);
+              if(!isNaN(h)) headCnt[h]++;
+              if(!isNaN(t)) tailCnt[t]++;
+              if(k==='db') dbList.push({ full:num, l2:l2, rev:l2[1]+l2[0], station:st.name });
+            }
+          });
+        });
+      });
+
+      // Multi-hit (>=2 nháy)
+      var multi = Object.keys(freq).filter(function(k){ return freq[k]>=2; })
+        .map(function(k){ return { num:k, cnt:freq[k] }; })
+        .sort(function(a,b){ return b.cnt - a.cnt || (a.num < b.num ? -1 : 1); });
+
+      // Đầu câm & Đuôi câm
+      var headCam = [], tailCam = [];
+      for(var d=0;d<=9;d++){
+        if(headCnt[d]===0) headCam.push(d);
+        if(tailCnt[d]===0) tailCam.push(d);
+      }
+      var minHead = 0, minTail = 0;
+      for(var d2=1;d2<=9;d2++){
+        if(headCnt[d2] < headCnt[minHead]) minHead = d2;
+        if(tailCnt[d2] < tailCnt[minTail]) minTail = d2;
+      }
+
+      // Deterministic daily 5 picks
+      var seedStr = vnTodayISO() + '|xs2d|' + region + '|' + dayObj.date + '|' + state.xsAdviceSalt;
+      var rng = mulberry32(hashStr(seedStr));
+      var picks = [], seen = {};
+      function addPick(num, tone, reason){
+        if(!/^\d{2}$/.test(num) || seen[num] || picks.length >= 5) return;
+        seen[num] = 1;
+        picks.push({ num:num, tone:tone, reason:reason });
+      }
+
+      // 1) ĐB & Đảo
+      if(dbList.length){
+        var dbPick = dbList[Math.floor(rng()*dbList.length)];
+        addPick(dbPick.l2, 'red', dbPick.l2 + ' – ' + dbPick.rev + ': Lô rơi & đảo từ Giải ĐB ' + dbPick.full + (dbList.length>1 ? ' ('+dbPick.station+')' : ''));
+        if(dbPick.rev !== dbPick.l2){
+          addPick(dbPick.rev, 'red', dbPick.rev + ': Đảo/lộn của 2 số cuối Giải ĐB (' + dbPick.l2 + ')');
+        }
+      }
+
+      // 2) Về nhiều nháy
+      if(multi.length){
+        var mIdx = Math.floor(rng()*Math.min(multi.length, 3));
+        var mItem = multi[mIdx];
+        addPick(mItem.num, 'gold', mItem.num + ': Nổi bật — về ' + mItem.cnt + ' nháy kỳ gần nhất');
+      }
+
+      // 3) Đầu câm / Đuôi câm (hoặc ít xuất hiện nhất)
+      if(headCam.length){
+        var hc = headCam[Math.floor(rng()*headCam.length)];
+        var hcPair = rng() < 0.5 ? (''+hc+hc) : (''+hc+'0');
+        addPick(hcPair, 'teal', hcPair + ': Bù đầu ' + hc + ' câm kỳ gần nhất (kép/đầu ' + hc + ')');
+      } else {
+        var lhPair = rng() < 0.5 ? (''+minHead+minHead) : (''+minHead+'0');
+        addPick(lhPair, 'teal', lhPair + ': Bù đầu ' + minHead + ' ít xuất hiện nhất (' + headCnt[minHead] + ' lần)');
+      }
+
+      if(tailCam.length){
+        var tc = tailCam[Math.floor(rng()*tailCam.length)];
+        var tcPair = rng() < 0.5 ? ('0'+tc) : (''+tc+tc);
+        addPick(tcPair, 'teal', tcPair + ': Bù đuôi ' + tc + ' câm kỳ gần nhất');
+      } else {
+        var ltPair = rng() < 0.5 ? ('0'+minTail) : (''+minTail+minTail);
+        addPick(ltPair, 'teal', ltPair + ': Bù đuôi ' + minTail + ' ít xuất hiện nhất (' + tailCnt[minTail] + ' lần)');
+      }
+
+      // Fill remaining up to 5 picks
+      var guard = 0;
+      while(picks.length < 5 && guard++ < 80){
+        var cand = pad(Math.floor(rng()*100));
+        if(!seen[cand]){
+          addPick(cand, 'teal', cand + ': Số cân bằng bổ sung theo chu kỳ ngày ' + fmtDate(vnTodayISO()));
+        }
+      }
+
+      return {
+        dbList:dbList, multi:multi, headCam:headCam, tailCam:tailCam,
+        minHead:minHead, minTail:minTail, headCnt:headCnt, tailCnt:tailCnt,
+        picks:picks
+      };
+    }
+
+    function renderXsAdvice(){
+      var reg = state.xsRegion;
+      var vnToday = vnTodayISO();
+      $('xs-adv-badge').textContent = XS_REGIONS[reg].name + ' • ' + fmtDate(vnToday);
+
+      // Summary strip for all 3 regions
+      var stripHtml = ['mb','mt','mn'].map(function(r){
+        var dObj = (state.xs3m[r] && state.xs3m[r][0]) || null;
+        var an = analyzeXsRegion(r, dObj);
+        var top2 = an ? an.picks.slice(0,2).map(function(p){ return p.num; }).join(' – ') : '—';
+        return '<div class="xs-adv-mini'+(r===reg?' on':'')+'" data-xs-jump="'+r+'">'+
+          '<span class="lbl">'+XS_REGIONS[r].name+'</span>'+
+          '<div class="nums">'+esc(top2)+'</div></div>';
+      }).join('');
+      $('xs-adv-strip').innerHTML = stripHtml;
+
+      var list = state.xs3m[reg] || [];
+      var dayObj = list.find(function(d){ return d.date === state.xsDate; }) || list[0];
+      var an = analyzeXsRegion(reg, dayObj);
+      if(!an){
+        $('xs-adv-body').innerHTML = '<div class="small muted">Chưa có dữ liệu kỳ quay để phân tích 2 số cuối.</div>';
+        state.xsLastAdviceText = '';
+        return;
+      }
+
+      var picksHtml = an.picks.map(function(p){
+        var cls = p.tone==='red' ? ' red' : (p.tone==='gold' ? ' gold' : '');
+        return '<span class="xs-pick-ball'+cls+'">'+p.num+'</span>';
+      }).join('');
+
+      var dbSummary = an.dbList.map(function(x){
+        return '<b>'+x.l2+'</b> ↔ <b>'+x.rev+'</b>' + (an.dbList.length>1 ? ' ('+esc(x.station)+')' : '');
+      }).join(' • ');
+      var multiSummary = an.multi.length
+        ? an.multi.slice(0,5).map(function(m){ return '<b>'+m.num+'</b> ('+m.cnt+' nháy)'; }).join(', ')
+        : 'Không có số về từ 2 nháy trở lên';
+      var camSummary =
+        'Đầu câm: ' + (an.headCam.length ? '<b class="err-text">Đầu '+an.headCam.join(', ')+'</b>' : 'Không có (ít nhất: Đầu '+an.minHead+' — '+an.headCnt[an.minHead]+' lần)') +
+        ' • Đuôi câm: ' + (an.tailCam.length ? '<b class="err-text">Đuôi '+an.tailCam.join(', ')+'</b>' : 'Không có (ít nhất: Đuôi '+an.minTail+' — '+an.tailCnt[an.minTail]+' lần)');
+
+      $('xs-adv-body').innerHTML =
+        '<div class="small" style="font-weight:800;margin-top:4px">Bộ 5 cặp 2 số cuối tham khảo ('+XS_REGIONS[reg].name+' — từ kỳ '+fmtDate(dayObj.date)+'):</div>'+
+        '<div class="xs-picks">'+picksHtml+'</div>'+
+        '<ul class="rec-reasons">'+an.picks.map(function(p){ return '<li>'+esc(p.reason)+'</li>'; }).join('')+'</ul>'+
+        '<div class="xs-adv-box">'+
+          '<div>🔥 <b>Giải ĐB &amp; Đảo:</b> '+dbSummary+'</div>'+
+          '<div style="margin-top:4px">⚡ <b>Về nhiều nháy:</b> '+multiSummary+'</div>'+
+          '<div style="margin-top:4px">❄️ <b>Đầu / Đuôi câm:</b> '+camSummary+'</div>'+
+        '</div>';
+
+      state.xsLastAdviceText = 'Gợi ý 2 số cuối ' + XS_REGIONS[reg].name + ' (' + fmtDate(vnToday) + '): ' +
+        an.picks.map(function(p){ return p.num; }).join(' - ') + ' (Tham khảo từ kỳ ' + fmtDate(dayObj.date) + ')';
+    }
+
+    function renderXs3m(){
+      var reg = state.xsRegion;
+      ['mb','mt','mn'].forEach(function(r){
+        $('xs-reg-'+r).className = (r===reg) ? 'on-brand' : '';
+      });
+      var list = state.xs3m[reg] || [];
+      var dateSel = $('xs-date-sel');
+      if(!list.length){
+        dateSel.innerHTML = '<option value="">Chưa có dữ liệu</option>';
+        $('xs-station-wrap').style.display = 'none';
+        $('xs-tables-wrap').innerHTML = '<div class="card small muted">Chưa có dữ liệu cho '+XS_REGIONS[reg].name+'. Hãy bấm Cập nhật 3 miền.</div>';
+        $('xs-loto-wrap').innerHTML = '';
+        renderXsAdvice();
+        return;
+      }
+      if(!state.xsDate || list.every(function(d){ return d.date !== state.xsDate; })){
+        state.xsDate = list[0].date;
+      }
+      dateSel.innerHTML = list.map(function(d){
+        return '<option value="'+d.date+'"'+(d.date===state.xsDate?' selected':'')+'>'+weekdayName(d.date)+' — '+fmtDate(d.date)+'</option>';
+      }).join('');
+
+      var dayObj = list.find(function(d){ return d.date === state.xsDate; }) || list[0];
+      renderXsAdvice();
+
+      var stations = dayObj.stations || [];
+      var stWrap = $('xs-station-wrap'), stSel = $('xs-station-sel');
+      if(stations.length > 1){
+        stWrap.style.display = '';
+        if(state.xsStation !== 'ALL' && stations.every(function(s){ return s.name !== state.xsStation; })){
+          state.xsStation = 'ALL';
+        }
+        stSel.innerHTML = '<option value="ALL"'+(state.xsStation==='ALL'?' selected':'')+'>Tất cả ('+stations.length+' đài)</option>' +
+          stations.map(function(s){
+            return '<option value="'+esc(s.name)+'"'+(state.xsStation===s.name?' selected':'')+'>'+esc(s.name)+'</option>';
+          }).join('');
+      } else {
+        stWrap.style.display = 'none';
+        state.xsStation = 'ALL';
+      }
+
+      var shownStations = (state.xsStation === 'ALL')
+        ? stations
+        : stations.filter(function(s){ return s.name === state.xsStation; });
+
+      var order = XS_REGIONS[reg].hasG8
+        ? [['db','ĐB'],['g1','G.1'],['g2','G.2'],['g3','G.3'],['g4','G.4'],['g5','G.5'],['g6','G.6'],['g7','G.7'],['g8','G.8']]
+        : [['db','ĐB'],['g1','G.1'],['g2','G.2'],['g3','G.3'],['g4','G.4'],['g5','G.5'],['g6','G.6'],['g7','G.7']];
+
+      var q = (state.xsCheckVal || '').replace(/\D/g, '');
+      var fullHits = [], lotoHits = [];
+
+      $('xs-tables-wrap').innerHTML = shownStations.map(function(st){
+        var rowsHtml = order.map(function(o){
+          var key = o[0], label = o[1];
+          var arr = (st.prizes && st.prizes[key]) || [];
+          var rowCls = key === 'db' ? ' class="row-db"' : (key === 'g8' ? ' class="row-g8"' : '');
+          var numsHtml = arr.map(function(num){
+            var cls = 'xs-num';
+            if(q.length >= 2){
+              if(q.length === num.length && num === q){
+                cls += ' hit-full';
+                fullHits.push(st.name + ' (' + label + ': ' + num + ')');
+              } else if(q.length < num.length && num.slice(-q.length) === q){
+                cls += ' hit-full';
+                fullHits.push(st.name + ' (' + label + ': ' + num + ')');
+              } else if(q.length === 2 && num.slice(-2) === q){
+                cls += ' hit-loto';
+                lotoHits.push(st.name + ' (' + label + ': ' + num + ')');
+              }
+            }
+            return '<span class="'+cls+'">'+esc(num)+'</span>';
+          }).join('');
+          return '<tr'+rowCls+'><th>'+label+'</th><td><div class="xs-nums">'+(numsHtml || '—')+'</div></td></tr>';
+        }).join('');
+
+        return '<div class="card">' +
+          '<div class="draw-head">' +
+            '<span class="ky">' + esc(st.name) + '</span>' +
+            '<span class="muted small">' + weekdayName(dayObj.date) + ' ' + fmtDate(dayObj.date) + '</span>' +
+          '</div>' +
+          '<table class="xs-table"><tbody>' + rowsHtml + '</tbody></table>' +
+        '</div>';
+      }).join('');
+
+      var chkRes = $('xs-check-result');
+      if(!q){
+        chkRes.innerHTML = '';
+      } else if(q.length < 2){
+        chkRes.innerHTML = '<span class="muted">Nhập ít nhất 2 chữ số để dò vé.</span>';
+      } else if(fullHits.length){
+        chkRes.innerHTML = '<span class="ok-text">🎉 Trùng '+fullHits.length+' giải: '+esc(fullHits.join(' • '))+'</span>';
+      } else if(lotoHits.length){
+        chkRes.innerHTML = '<span class="ok-text">✓ Về '+lotoHits.length+' nháy lô 2 số cuối: '+esc(lotoHits.join(' • '))+'</span>';
+      } else {
+        chkRes.innerHTML = '<span class="muted">Chưa thấy số <b>'+esc(q)+'</b> trong bảng đang xem.</span>';
+      }
+
+      // Compute Loto Head-Tail (0..9)
+      var heads = [[],[],[],[],[],[],[],[],[],[]];
+      var tailCount = [0,0,0,0,0,0,0,0,0,0];
+      shownStations.forEach(function(st){
+        order.forEach(function(o){
+          var key = o[0], arr = (st.prizes && st.prizes[key]) || [];
+          arr.forEach(function(num){
+            if(num.length >= 2){
+              var last2 = num.slice(-2);
+              var h = parseInt(last2[0], 10), t = parseInt(last2[1], 10);
+              if(!isNaN(h)) heads[h].push({ val:last2, isDb:(key==='db') });
+              if(!isNaN(t)) tailCount[t]++;
+            }
+          });
+        });
+      });
+      var tailCamList = [];
+      for(var tc=0;tc<=9;tc++) if(tailCount[tc]===0) tailCamList.push(tc);
+      var lotoRows = heads.map(function(arr, h){
+        arr.sort(function(a,b){ return a.val < b.val ? -1 : (a.val > b.val ? 1 : 0); });
+        var badges = arr.length
+          ? arr.map(function(x){ return '<span class="loto-badge'+(x.isDb?' is-db':'')+'">'+x.val+'</span>'; }).join('')
+          : '<span class="loto-cam">Đầu '+h+' câm</span>';
+        return '<tr><th>'+h+'</th><td>'+badges+'</td></tr>';
+      }).join('');
+      var tailNote = tailCamList.length
+        ? '<div class="tiny" style="margin-top:6px"><span class="loto-cam">Đuôi câm: '+tailCamList.join(', ')+'</span></div>'
+        : '<div class="tiny muted" style="margin-top:6px">Không có đuôi câm trong bảng đang xem.</div>';
+      $('xs-loto-wrap').innerHTML = '<table class="loto-table"><tbody>'+lotoRows+'</tbody></table>' + tailNote;
+      $('xs-src-meta').textContent = 'Nguồn bảng đang xem: '+(dayObj.source||'xskt.com.vn')+' • Lưu tối đa 14 ngày gần nhất trên máy.';
     }
 
     /* ================= ANALYTICS ================= */
@@ -1197,14 +2267,94 @@
       state.lastRecs=list;
       $('rec-list').innerHTML=list.length?list.map(function(r){return recCardHTML(r, state.mode);}).join(''):'<div class="small muted" style="margin-top:10px">Chưa tạo được bộ gợi ý — cần thêm dữ liệu kỳ quay.</div>';
     }
-    function renderQuickPick(){
-      var mode=state.mode, st=computeStats(mode, state.win, null);
-      if(!state.draws[mode].length){ $('quick-balls').innerHTML='<span class="small muted">Chưa có dữ liệu.</span>'; $('quick-reason').textContent=''; state.quickSet=null; return; }
-      var best=null, tries=0;
-      while(tries++<160){ var cand=randomSet(mode); var p=profileSet(cand, st, mode); if(!best||p.score>best.score) best={numbers:cand.slice().sort(function(a,b){return a-b;}), score:p.score, reasons:p.reasons}; }
-      state.quickSet=best.numbers;
-      $('quick-balls').innerHTML=ballsHTML(best.numbers, mode, null);
-      $('quick-reason').textContent=best.reasons.slice(0,2).join(' • ');
+
+    /* ---- deterministic daily Vietlott recommendations (UTC+7) ---- */
+    function hashStr(str){
+      var h = 2166136261 >>> 0;
+      for(var i=0;i<str.length;i++){
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+    function mulberry32(seed){
+      var a = seed >>> 0;
+      return function(){
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        var t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function seededWeightedSet(mode, weightOf, rng){
+      var cfg=MODES[mode], picked=new Set(state.pins), guard=0;
+      while(picked.size<6 && guard++<600){
+        var total=0, n;
+        for(n=1;n<=cfg.max;n++) if(!picked.has(n)) total+=weightOf(n);
+        var r=rng()*total, acc=0, chosen=cfg.max;
+        for(n=1;n<=cfg.max;n++){ if(picked.has(n)) continue; acc+=weightOf(n); if(r<=acc){ chosen=n; break; } }
+        picked.add(chosen);
+      }
+      while(picked.size<6) picked.add(1+Math.floor(rng()*cfg.max));
+      return Array.from(picked).sort(function(a,b){return a-b;});
+    }
+    function renderDailyRecs(){
+      var mode = state.mode, cfg = MODES[mode];
+      var vnToday = vnTodayISO(), wd = weekdayOf(vnToday);
+      $('daily-date-badge').textContent = weekdayName(vnToday) + ' • ' + fmtDate(vnToday);
+      var todayGame = ([2,4,6].indexOf(wd)>=0) ? 'Power 6/55 (18:00)' : 'Mega 6/45 (18:00)';
+      var isTodayActive = cfg.days.indexOf(wd) >= 0;
+      $('daily-schedule-note').innerHTML = 'Hôm nay quay: <b>'+todayGame+'</b>' +
+        (isTodayActive ? ' — Bộ số cố định cho kỳ quay hôm nay.' : (' — Đang gợi ý cho kỳ <b>'+cfg.name+'</b> sắp tới.'));
+
+      var pinNote = $('daily-pin-note');
+      if(state.pins.length){
+        pinNote.style.display = '';
+        pinNote.textContent = '📌 Đang giữ ' + state.pins.length + ' số ghim: ' + state.pins.slice().sort(function(a,b){return a-b;}).map(pad).join(', ');
+      } else {
+        pinNote.style.display = 'none';
+      }
+
+      if(!state.draws[mode].length){
+        $('daily-rec-list').innerHTML = '<div class="small muted" style="margin-top:8px">Chưa có dữ liệu kỳ quay để tạo khuyến nghị.</div>';
+        return;
+      }
+
+      var st = computeStats(mode, state.win, null);
+      var latestId = state.draws[mode][0].id || '0';
+      var seedBase = vnToday + '|' + mode + '|' + latestId + '|' + state.pins.slice().sort(function(a,b){return a-b;}).join(',') + '|' + state.dailySalt;
+
+      // Bộ 1 — Cân bằng thống kê
+      var rng1 = mulberry32(hashStr(seedBase + '|balanced'));
+      var best1 = null;
+      for(var i=0;i<60;i++){
+        var cand1 = seededWeightedSet(mode, function(n){ return 1 + st.freq[n]*0.7 + st.gap[n]*0.5; }, rng1);
+        var p1 = profileSet(cand1, st, mode);
+        if(!best1 || p1.score > best1.score) best1 = { title:'Bộ 1 — Cân bằng thống kê', numbers:cand1, reasons:p1.reasons };
+      }
+
+      // Bộ 2 — Nóng kết hợp Gan (khác Bộ 1)
+      var rng2 = mulberry32(hashStr(seedBase + '|hotgap'));
+      var best2 = null, key1 = best1.numbers.join('-');
+      for(var j=0;j<60;j++){
+        var cand2 = seededWeightedSet(mode, function(n){ return 1 + st.freq[n]*1.5 + st.gap[n]*1.4; }, rng2);
+        if(cand2.join('-') === key1) continue;
+        var p2 = profileSet(cand2, st, mode);
+        if(!best2 || p2.score > best2.score) best2 = { title:'Bộ 2 — Nóng kết hợp Gan', numbers:cand2, reasons:p2.reasons };
+      }
+
+      var sets = [best1, best2].filter(Boolean);
+      $('daily-rec-list').innerHTML = sets.map(function(s){
+        return '<div class="daily-set">' +
+          '<div class="daily-set-head"><span class="daily-set-title">' + esc(s.title) + '</span></div>' +
+          '<div class="balls nowrap">' + ballsHTML(s.numbers, mode, null) + '</div>' +
+          '<ul class="rec-reasons">' + s.reasons.slice(0,3).map(function(r){ return '<li>'+esc(r)+'</li>'; }).join('') + '</ul>' +
+          '<div class="row" style="margin-top:8px">' +
+            '<button class="btn primary sm" type="button" data-add-sms="' + s.numbers.join(',') + '" style="flex:1">+ Đưa vào SMS 9969</button>' +
+            '<button class="btn sm" type="button" data-save-set="' + s.numbers.join(',') + '" style="flex:0 0 auto">💾 Lưu</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
     }
 
     /* ================= SMS BUILDER ================= */
@@ -1297,8 +2447,24 @@
 
     /* ================= DATA TAB ================= */
     function renderLog(){ $('sync-log').textContent=state.log.length?state.log.join('\n'):'Chưa có nhật ký.'; }
+    function renderSourceStatus(){
+      var items = [
+        { k:'power', name:'Power 6/55' },
+        { k:'mega',  name:'Mega 6/45' },
+        { k:'xs_mb', name:'XSMB' },
+        { k:'xs_mt', name:'XSMT' },
+        { k:'xs_mn', name:'XSMN' }
+      ];
+      var src = state.meta.sources || {};
+      $('source-status-pills').innerHTML = items.map(function(it){
+        var s = src[it.k];
+        if(!s) return '<span class="src-pill">'+it.name+': Chưa đồng bộ</span>';
+        return '<span class="src-pill '+(s.ok?'ok':'err')+'">'+(s.ok?'✓ ':'✕ ')+it.name+': '+esc(s.label)+'</span>';
+      }).join('');
+      $('custom-proxy').value = state.meta.customProxy || '';
+    }
     function exportData(){
-      return JSON.stringify({ app:'vietlott-sms9969', exportedAt:new Date().toISOString(), power:state.draws.power, mega:state.draws.mega, saved:state.saved }, null, 1);
+      return JSON.stringify({ app:'vietlott-sms9969', exportedAt:new Date().toISOString(), power:state.draws.power, mega:state.draws.mega, xs3m:state.xs3m, saved:state.saved }, null, 1);
     }
     function parseImport(text, modeHint){
       var added=0;
@@ -1332,17 +2498,25 @@
       $('page-'+tab).classList.add('on');
       document.querySelectorAll('nav.bottom button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab')===tab); });
       window.scrollTo(0,0);
+      if(tab==='xs3m') renderXs3m();
       if(tab==='analytics') renderAnalytics();
       if(tab==='sms'){ renderPicker(); renderCart(); }
+      if(tab==='data'){ renderSourceStatus(); renderLog(); }
+    }
+    function syncModeButtons(){
+      var m = state.mode;
+      ['mode-power','mode-power-an','mode-power-sms'].forEach(function(id){ $(id).className = m==='power'?'on-power':''; });
+      ['mode-mega','mode-mega-an','mode-mega-sms'].forEach(function(id){ $(id).className = m==='mega'?'on-mega':''; });
     }
     function switchMode(mode){
       state.mode=mode; state.histShown=8; state.curSet=[]; state.cart=[]; state.pins=[];
-      $('mode-power').className=mode==='power'?'on-power':'';
-      $('mode-mega').className=mode==='mega'?'on-mega':'';
+      syncModeButtons();
       renderAll();
     }
     function renderAll(){
-      renderNext(); renderLatest(); renderHistory(); renderCheckInputs(); renderQuickPick();
+      renderNext(); renderLatest(); renderHistory(); renderCheckInputs(); renderDailyRecs();
+      renderXs3m();
+      renderSourceStatus();
       if(state.tab==='analytics') renderAnalytics();
       if(state.tab==='sms'){ renderPicker(); renderCart(); }
       renderLog();
@@ -1369,22 +2543,69 @@
 
     /* ================= EVENTS ================= */
     function bind(){
-      $('mode-power').addEventListener('click', function(){ switchMode('power'); });
-      $('mode-mega').addEventListener('click', function(){ switchMode('mega'); });
+      ['mode-power','mode-power-an','mode-power-sms'].forEach(function(id){ $(id).addEventListener('click', function(){ switchMode('power'); }); });
+      ['mode-mega','mode-mega-an','mode-mega-sms'].forEach(function(id){ $(id).addEventListener('click', function(){ switchMode('mega'); }); });
       document.querySelectorAll('nav.bottom button').forEach(function(b){
         b.addEventListener('click', function(){ switchTab(b.getAttribute('data-tab')); });
       });
       $('btn-refresh').addEventListener('click', function(){ syncAll(true); });
       $('btn-sync-now').addEventListener('click', function(){ syncAll(true); });
+      $('btn-sync-xs3m').addEventListener('click', function(){ syncXs3m(true, false); });
+      $('btn-sync-xs3m-data').addEventListener('click', function(){ syncXs3m(true, false); });
       $('btn-install').addEventListener('click', tryInstall);
       $('btn-install2').addEventListener('click', tryInstall);
       $('btn-install-close').addEventListener('click', function(){ $('install-modal').classList.remove('on'); });
       $('btn-more-history').addEventListener('click', function(){ state.histShown+=15; renderHistory(); });
       $('btn-check').addEventListener('click', doCheck);
-      $('btn-quick-sms').addEventListener('click', function(){
-        if(state.quickSet && addToCart(state.quickSet)){ switchTab('sms'); toast('Đã đưa bộ gợi ý vào tin nhắn'); }
+      $('btn-daily-reroll').addEventListener('click', function(){
+        state.dailySalt++;
+        renderDailyRecs();
+        toast('Đã tạo lại 2 bộ số khuyến nghị mới');
       });
       $('btn-quick-more').addEventListener('click', function(){ switchTab('analytics'); });
+
+      // XS 3 Miền events
+      ['mb','mt','mn'].forEach(function(r){
+        $('xs-reg-'+r).addEventListener('click', function(){
+          state.xsRegion = r; state.xsDate = null; state.xsStation = 'ALL';
+          renderXs3m();
+        });
+      });
+      $('xs-adv-strip').addEventListener('click', function(e){
+        var el = e.target.closest('[data-xs-jump]'); if(!el) return;
+        state.xsRegion = el.getAttribute('data-xs-jump'); state.xsDate = null; state.xsStation = 'ALL';
+        renderXs3m();
+      });
+      $('btn-xs-advice-reroll').addEventListener('click', function(){
+        state.xsAdviceSalt++;
+        renderXsAdvice();
+        toast('Đã đổi bộ gợi ý 2 số cuối mới');
+      });
+      $('btn-xs-advice-copy').addEventListener('click', function(){
+        if(!state.xsLastAdviceText){ toast('Chưa có gợi ý để sao chép'); return; }
+        fallbackCopy(state.xsLastAdviceText);
+        toast('Đã sao chép gợi ý 2 số cuối');
+      });
+      $('xs-date-sel').addEventListener('change', function(){ state.xsDate = this.value; state.xsStation = 'ALL'; renderXs3m(); });
+      $('xs-station-sel').addEventListener('change', function(){ state.xsStation = this.value; renderXs3m(); });
+      $('btn-xs-check').addEventListener('click', function(){
+        state.xsCheckVal = $('xs-check-input').value.trim();
+        renderXs3m();
+      });
+      $('xs-check-input').addEventListener('input', function(){
+        state.xsCheckVal = this.value.trim();
+        renderXs3m();
+      });
+      $('btn-xs-clear').addEventListener('click', function(){
+        $('xs-check-input').value = ''; state.xsCheckVal = ''; renderXs3m();
+      });
+
+      // Custom proxy save
+      $('btn-save-proxy').addEventListener('click', function(){
+        state.meta.customProxy = $('custom-proxy').value.trim();
+        saveMeta();
+        toast(state.meta.customProxy ? 'Đã lưu Custom Proxy URL' : 'Đã xoá Custom Proxy URL');
+      });
 
       $('btn-add-draw').addEventListener('click', function(){
         var mode=state.mode, cfg=MODES[mode];
@@ -1408,7 +2629,7 @@
         var b=e.target.closest('[data-win]'); if(!b) return;
         state.win=parseInt(b.getAttribute('data-win'),10);
         document.querySelectorAll('#window-chips .chip').forEach(function(c){ c.classList.toggle('on', c===b); });
-        renderAnalytics(); renderQuickPick();
+        renderAnalytics(); renderDailyRecs();
       });
       $('target-chips').addEventListener('click', function(e){
         var b=e.target.closest('[data-target]'); if(!b) return;
@@ -1426,9 +2647,9 @@
         var n=parseInt(b.getAttribute('data-pin'),10), i=state.pins.indexOf(n);
         if(i>=0) state.pins.splice(i,1);
         else { if(state.pins.length>=6){ toast('Tối đa 6 số ghim'); return; } state.pins.push(n); }
-        renderPins();
+        renderPins(); renderDailyRecs();
       });
-      $('btn-clear-pins').addEventListener('click', function(){ state.pins=[]; renderPins(); });
+      $('btn-clear-pins').addEventListener('click', function(){ state.pins=[]; renderPins(); renderDailyRecs(); });
       document.addEventListener('click', function(e){
         var a=e.target.closest('[data-add-sms]');
         if(a){ var nums=a.getAttribute('data-add-sms').split(',').map(Number); if(addToCart(nums)){ switchTab('sms'); toast('Đã thêm vào tin nhắn 9969'); } return; }
@@ -1498,9 +2719,8 @@
           return;
         }
         clearTimeout(resetTimer); resetArmed=false; btn.textContent='Xoá toàn bộ dữ liệu trên máy & nạp lại dữ liệu ban đầu';
-        ['power','mega'].forEach(function(m){ try{ localStorage.removeItem(LS[m]); }catch(e){} });
-        try{ localStorage.removeItem(LS.saved); localStorage.removeItem(LS.meta); }catch(e){}
-        state.saved=[]; loadStore(); renderAll(); toast('Đã nạp lại dữ liệu ban đầu');
+        ['power','mega','xs3m','saved','meta'].forEach(function(m){ try{ localStorage.removeItem(LS[m]); }catch(e){} });
+        state.saved=[]; state.meta={}; loadStore(); renderAll(); toast('Đã nạp lại dữ liệu ban đầu');
       });
     }
     function fallbackCopy(text){
@@ -1517,7 +2737,11 @@
     $('m-date').value=todayISO();
     setSyncUI(state.meta.lastSync?'ok':'busy', state.meta.lastSync?'Đã tải dữ liệu đã lưu':'Lần đầu mở app', lastSyncText());
     renderLog();
-    setInterval(tickCountdown, 1000); tickCountdown();
+    renderSourceStatus();
+    setInterval(function(){ tickCountdown(); tickVNClock(); }, 1000);
+    tickCountdown(); tickVNClock();
+    setInterval(checkAuto1845, 30000);
+    checkAuto1845();
     syncAll(false);
     </script>
   </body>
