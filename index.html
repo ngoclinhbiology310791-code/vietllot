@@ -669,16 +669,18 @@
 
         <div class="card daily-card" id="daily-rec-card">
           <div class="row" style="justify-content:space-between;align-items:center">
-            <h2 style="margin:0">🎯 Bộ số khuyến nghị Vietlott hôm nay</h2>
+            <h2 style="margin:0" id="daily-rec-heading">🎯 Khuyến nghị Vietlott</h2>
             <span class="daily-badge" id="daily-date-badge">—</span>
           </div>
-          <div class="small muted" id="daily-schedule-note" style="margin-top:4px">—</div>
+          <div class="small" id="daily-target-banner" style="margin-top:6px;font-weight:700">—</div>
+          <div class="small muted" id="daily-schedule-note" style="margin-top:3px">—</div>
           <div id="daily-pin-note" class="tiny ok-text" style="margin-top:4px;display:none"></div>
           <div id="daily-rec-list"></div>
           <div class="row" style="margin-top:10px">
             <button class="btn sm" type="button" id="btn-daily-reroll" style="flex:1">🔄 Tạo lại bộ khác</button>
             <button class="btn sm" type="button" id="btn-quick-more" style="flex:1">Xem phân tích sâu →</button>
           </div>
+          <div class="tiny muted" style="margin-top:8px">📊 Ưu tiên xác suất thống kê: số nóng (tần suất vượt chuẩn) &amp; cặp số hay đi cùng nhau. Mọi khuyến nghị chỉ có giá trị đến <b>17:00</b> trước giờ quay và chỉ mang tính tham khảo.</div>
         </div>
 
         <div class="card">
@@ -740,10 +742,11 @@
         <!-- NEW CARD: Lời khuyên 2 số cuối (XS 3 Miền) -->
         <div class="card daily-card" id="xs-advice-card">
           <div class="row" style="justify-content:space-between;align-items:center">
-            <h2 style="margin:0">🎯 Lời khuyên 2 số cuối hôm nay</h2>
+            <h2 style="margin:0" id="xs-adv-heading">🎯 Khuyến nghị 2 số cuối XS 3 Miền</h2>
             <span class="daily-badge" id="xs-adv-badge">—</span>
           </div>
-          <div class="tiny muted" style="margin-top:3px">Tổng hợp nhanh 3 miền (chạm để chuyển miền):</div>
+          <div class="small" id="xs-adv-target-banner" style="margin-top:5px;font-weight:700">—</div>
+          <div class="tiny muted" style="margin-top:4px">Tổng hợp nhanh 3 miền (chạm để chuyển miền):</div>
           <div class="xs-adv-strip" id="xs-adv-strip"></div>
 
           <div id="xs-adv-body"></div>
@@ -752,7 +755,7 @@
             <button class="btn sm" type="button" id="btn-xs-advice-reroll" style="flex:1">🔄 Đổi gợi ý</button>
             <button class="btn primary sm" type="button" id="btn-xs-advice-copy" style="flex:1">📋 Sao chép</button>
           </div>
-          <div class="warn" style="margin-top:10px">⚠️ Mọi gợi ý 2 số cuối chỉ mang tính thống kê tham khảo từ kỳ quay gần nhất. Xổ số là ngẫu nhiên, không có công thức dự đoán chính xác — hãy chơi vui có trách nhiệm.</div>
+          <div class="warn" style="margin-top:10px">⚠️ Khuyến nghị chỉ có giá trị đến <b>17:00</b> ngày quay và tự chuyển sang kỳ sau khi kết thúc. Mọi thống kê chỉ mang tính tham khảo; xổ số là ngẫu nhiên — hãy chơi có trách nhiệm.</div>
         </div>
 
         <!-- Date & Station Filter + Quick Ticket Checker -->
@@ -851,10 +854,11 @@
           <div class="small muted">Mỗi bộ số được chấm điểm theo đúng dữ liệu đã tải ở trên và ghi rõ lý do. Bấm <b>+ SMS</b> để đưa thẳng vào tin nhắn 9969.</div>
           <label class="fl" for="strategy">Chiến lược gợi ý</label>
           <select id="strategy">
+            <option value="hot_pairs" selected>Ưu tiên Số nóng &amp; Cặp hay đi cùng nhau (Xác suất cao)</option>
             <option value="balanced">Cân bằng thống kê (tổng, chẵn/lẻ, vùng số theo xu hướng chung)</option>
             <option value="hot">Số nóng — ưu tiên số ra nhiều gần đây</option>
-            <option value="overdue">Số gan — ưu tiên số vắng lâu chưa ra</option>
             <option value="pairs">Cặp số — xây từ các cặp hay đi cùng nhau</option>
+            <option value="overdue">Số gan — ưu tiên số vắng lâu chưa ra</option>
           </select>
           <div class="row" style="margin-top:10px">
             <button class="btn primary" type="button" id="btn-gen" style="flex:1">Tạo 3 bộ gợi ý</button>
@@ -938,9 +942,9 @@
       <!-- ============ TAB 5: DỮ LIỆU ============ -->
       <section class="tabpage" id="page-data">
         <div class="card">
-          <h2>Đồng bộ đa nguồn (Vietlott &amp; XS 3 Miền)</h2>
+          <h2>Đồng bộ đa nguồn tốc độ cao (Bỏ qua vietlott.vn)</h2>
           <div class="small muted">
-            Hệ thống tự động thử tuần tự nhiều nguồn &amp; cổng proxy (<code>rss2json</code>, <code>allorigins</code>, <code>corsproxy</code>, <code>codetabs</code>) từ <b>xskt.com.vn</b>, <b>vietlott.vn</b> và <b>minhngoc.net.vn</b> để vượt lỗi chặn CORS và lấy kết quả sớm nhất.
+            App tự động đua tải <b>song song</b> ngay mỗi lần mở từ các nguồn cập nhật sớm: <b>xosodaiphat.com</b>, <b>minhngoc.net</b>, <b>kqxs.vn</b> (và <b>xskt.com.vn</b> cho XS 3 Miền) qua nhiều cổng proxy chống cache — bỏ qua hoàn toàn <code>vietlott.vn</code>.
           </div>
           <div class="row" style="margin-top:10px">
             <button class="btn primary" type="button" id="btn-sync-now" style="flex:1">⟳ Đồng bộ tất cả</button>
@@ -957,8 +961,9 @@
           <div class="tiny muted" style="margin-top:4px">Nếu nhập, app sẽ ưu tiên gọi qua proxy này trước các proxy công cộng.</div>
 
           <div class="row" style="margin-top:10px">
-            <a class="btn sm" href="https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-655" target="_blank" rel="noopener" style="flex:1">🌐 Power 6/55</a>
-            <a class="btn sm" href="https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-645" target="_blank" rel="noopener" style="flex:1">🌐 Mega 6/45</a>
+            <a class="btn sm" href="https://xosodaiphat.com/xo-so-vietlott.html" target="_blank" rel="noopener" style="flex:1">🌐 Xổ Số Đại Phát</a>
+            <a class="btn sm" href="https://www.kqxs.vn/xo-so-mega645" target="_blank" rel="noopener" style="flex:1">🌐 KQXS.vn</a>
+            <a class="btn sm" href="https://www.minhngoc.net/ket-qua-xo-so/dien-toan-vietlott/mega-6x45.html" target="_blank" rel="noopener" style="flex:1">🌐 Minh Ngọc</a>
           </div>
           <h3>Nhật ký đồng bộ chi tiết</h3>
           <div class="logbox" id="sync-log"></div>
@@ -986,7 +991,7 @@
         <div class="card">
           <h2>Dọn dữ liệu</h2>
           <button class="btn danger block" type="button" id="btn-reset">Xoá toàn bộ dữ liệu trên máy &amp; nạp lại dữ liệu ban đầu</button>
-          <div class="tiny muted" style="margin-top:8px">Dữ liệu ban đầu gồm các kỳ quay Vietlott đến 05/12/2026 và XS 3 Miền ngày 06/12/2026. Mọi phân tích chỉ để tham khảo; xổ số là ngẫu nhiên.</div>
+          <div class="tiny muted" style="margin-top:8px">Dữ liệu ban đầu gồm các kỳ quay Vietlott (đã gồm Mega 6/45 kỳ #01598 ngày 06/12/2026) và XS 3 Miền ngày 06/12/2026. Mọi phân tích chỉ để tham khảo; xổ số là ngẫu nhiên.</div>
         </div>
       </section>
     </div>
@@ -1020,15 +1025,23 @@
     var MODES = {
       power: {
         key:'power', code:'655', name:'Power 6/55', max:55, special:true, days:[2,4,6],
-        rss:'https://xskt.com.vn/rss-feed/power-655.rss',
-        url:'https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-655',
-        fallback:'https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/power-6x55.html'
+        sources:[
+          { name:'xosodaiphat.com', url:'https://xosodaiphat.com/xs-power-xo-so-power-655.html', type:'html' },
+          { name:'minhngoc.net',    url:'https://www.minhngoc.net/ket-qua-xo-so/dien-toan-vietlott/power-6x55.html', type:'html' },
+          { name:'kqxs.vn',         url:'https://www.kqxs.vn/xo-so-power655', type:'html' },
+          { name:'minhngoc.net.vn', url:'https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/power-6x55.html', type:'html' }
+        ],
+        jsonl:'https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power655.jsonl'
       },
       mega: {
         key:'mega', code:'645', name:'Mega 6/45', max:45, special:false, days:[3,5,0],
-        rss:'https://xskt.com.vn/rss-feed/mega-645.rss',
-        url:'https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-645',
-        fallback:'https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/mega-6x45.html'
+        sources:[
+          { name:'xosodaiphat.com', url:'https://xosodaiphat.com/xs-mega-xo-so-mega-645.html', type:'html' },
+          { name:'minhngoc.net',    url:'https://www.minhngoc.net/ket-qua-xo-so/dien-toan-vietlott/mega-6x45.html', type:'html' },
+          { name:'kqxs.vn',         url:'https://www.kqxs.vn/xo-so-mega645', type:'html' },
+          { name:'minhngoc.net.vn', url:'https://www.minhngoc.net.vn/ket-qua-xo-so/dien-toan-vietlott/mega-6x45.html', type:'html' }
+        ],
+        jsonl:'https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power645.jsonl'
       }
     };
     var XS_REGIONS = {
@@ -1037,8 +1050,8 @@
       mn: { key:'mn', name:'Miền Nam', time:'16:15', rss:'https://xskt.com.vn/rss-feed/mien-nam-xsmn.rss', hasG8:true }
     };
     var PUBLIC_PROXIES = [
-      { name:'allorigins', build:function(u){ return 'https://api.allorigins.win/raw?url='+encodeURIComponent(u); } },
-      { name:'corsproxy',  build:function(u){ return 'https://corsproxy.io/?'+encodeURIComponent(u); } },
+      { name:'allorigins', build:function(u){ return 'https://api.allorigins.win/raw?url='+encodeURIComponent(u)+'&_t='+Date.now(); } },
+      { name:'corsproxy',  build:function(u){ return 'https://corsproxy.io/?url='+encodeURIComponent(u); } },
       { name:'codetabs',   build:function(u){ return 'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u); } }
     ];
 
@@ -1050,10 +1063,16 @@
         {id:'01430', date:'2026-11-28', numbers:[4,27,37,39,42,49], special:23, jp1:54689862000, jp2:3318776000},
         {id:'01429', date:'2026-11-26', numbers:[14,18,24,28,34,55], special:32, jp1:51820878000, jp2:3992642500},
         {id:'01428', date:'2026-11-24', numbers:[36,40,43,46,50,55], special:15, jp1:49047689100, jp2:3684510400},
-        {id:'01427', date:'2026-11-21', numbers:[7,29,44,45,50,54], special:39, jp1:45703076700, jp2:null},
-        {id:'01426', date:'2026-11-19', numbers:[3,13,21,23,38,43], special:16, jp1:null, jp2:null}
+        {id:'01427', date:'2026-11-21', numbers:[7,29,44,45,50,54], special:39, jp1:45703076700, jp2:3312886800},
+        {id:'01426', date:'2026-11-19', numbers:[3,13,21,23,38,43], special:16, jp1:42887095500, jp2:1606421250},
+        {id:'01425', date:'2026-11-17', numbers:[6,20,36,41,49,52], special:34, jp1:40971513000, jp2:243376917},
+        {id:'01424', date:'2026-11-14', numbers:[5,28,36,42,45,47], special:51, jp1:37641706500, jp2:3280675250},
+        {id:'01423', date:'2026-11-12', numbers:[17,25,33,34,35,36], special:48, jp1:35115629250, jp2:6502722350},
+        {id:'01422', date:'2026-11-10', numbers:[1,2,21,38,39,51], special:12, jp1:32688020100, jp2:6232988000},
+        {id:'01421', date:'2026-11-07', numbers:[5,19,20,26,44,53], special:39, jp1:22636747050, jp2:5934319100}
       ],
       mega: [
+        {id:'01598', date:'2026-12-06', numbers:[14,26,27,29,30,39], special:null, jp1:36187252500, jp2:null},
         {id:'01597', date:'2026-12-04', numbers:[13,23,30,32,33,40], special:null, jp1:31440357500, jp2:null},
         {id:'01596', date:'2026-12-02', numbers:[4,15,29,36,39,40], special:null, jp1:28624521500, jp2:null},
         {id:'01595', date:'2026-11-29', numbers:[2,15,31,36,43,44], special:null, jp1:26210433500, jp2:null},
@@ -1061,9 +1080,11 @@
         {id:'01593', date:'2026-11-25', numbers:[1,13,16,23,24,38], special:null, jp1:22004635500, jp2:null},
         {id:'01592', date:'2026-11-22', numbers:[1,13,14,18,23,39], special:null, jp1:19658014000, jp2:null},
         {id:'01591', date:'2026-11-20', numbers:[2,10,12,28,30,32], special:null, jp1:17590778000, jp2:null},
-        {id:'01590', date:'2026-11-18', numbers:[6,18,20,27,29,32], special:null, jp1:null, jp2:null},
-        {id:'01589', date:'2026-11-15', numbers:[6,22,24,26,40,44], special:null, jp1:null, jp2:null},
-        {id:'01588', date:'2026-11-13', numbers:[1,7,15,19,31,33], special:null, jp1:19775734000, jp2:null}
+        {id:'01590', date:'2026-11-18', numbers:[6,18,20,27,29,32], special:null, jp1:15755539500, jp2:null},
+        {id:'01589', date:'2026-11-15', numbers:[6,22,24,26,40,44], special:null, jp1:13789728500, jp2:null},
+        {id:'01588', date:'2026-11-13', numbers:[1,7,15,19,31,33], special:null, jp1:19775734000, jp2:null},
+        {id:'01587', date:'2026-11-11', numbers:[3,11,14,23,25,43], special:null, jp1:17638002500, jp2:null},
+        {id:'01586', date:'2026-11-08', numbers:[1,2,14,20,23,36], special:null, jp1:15740836000, jp2:null}
       ]
     };
 
@@ -1281,8 +1302,10 @@
     function fetchTimeout(url, ms){
       return new Promise(function(resolve, reject){
         var ctl = ('AbortController' in window) ? new AbortController() : null;
-        var timer=setTimeout(function(){ if(ctl) ctl.abort(); reject(new Error('timeout')); }, ms||9000);
-        fetch(url, ctl?{signal:ctl.signal}:{}).then(function(r){
+        var timer=setTimeout(function(){ if(ctl) ctl.abort(); reject(new Error('timeout')); }, ms||7500);
+        var opts = { cache:'no-store' };
+        if(ctl) opts.signal = ctl.signal;
+        fetch(url, opts).then(function(r){
           clearTimeout(timer);
           if(!r.ok) throw new Error('HTTP '+r.status);
           return r.text();
@@ -1298,11 +1321,11 @@
       return list.concat(PUBLIC_PROXIES);
     }
 
-    /* ---- Vietlott Parsers (JSON rss2json / XML RSS / HTML Table) ---- */
+    /* ---- Vietlott Parsers (Universal HTML for xosodaiphat / kqxs.vn / minhngoc + JSONL) ---- */
     function extractDateFromText(txt){
-      var m = txt.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      var m = txt.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
       if(m) return m[3]+'-'+pad(+m[2])+'-'+pad(+m[1]);
-      var m2 = txt.match(/(\d{1,2})\/(\d{1,2})\b/);
+      var m2 = txt.match(/(\d{1,2})[\/\-](\d{1,2})\b/);
       if(m2){
         var vn = getVNNow(), yr = vn.getFullYear();
         if(+m2[2]===12 && vn.getMonth()===0) yr--;
@@ -1310,88 +1333,98 @@
       }
       return null;
     }
-    function parseVietlottRssItem(title, desc, mode){
-      var cfg = MODES[mode];
-      var full = (title||'') + ' ' + (desc||'');
-      var iso = extractDateFromText(full);
-      if(!iso) return null;
-      var idM = full.match(/(?:kỳ|#|QSMT)\s*#?\s*(\d{5})/i);
-      var clean = (desc||'')
-        .replace(/<[^>]+>/g,' ')
-        .replace(/\d{1,2}\/\d{1,2}(?:\/\d{4})?/g,' ')
-        .replace(/[\d]{1,3}(?:[.,][\d]{3}){2,}/g,' ');
-      var nums = [];
-      var mNums = clean.match(/\b\d{2}\b/g) || clean.match(/\b\d{1,2}\b/g) || [];
-      for(var i=0;i<mNums.length;i++){
-        var v = parseInt(mNums[i], 10);
-        if(v>=1 && v<=cfg.max) nums.push(v);
+    function parseVietlottJsonl(text, mode){
+      var cfg = MODES[mode], out = [], seen = {};
+      var lines = (text||'').trim().split(/\r?\n/);
+      // Take latest 120 lines for speed
+      var start = Math.max(0, lines.length - 120);
+      for(var i=lines.length-1; i>=start; i--){
+        var ln = lines[i].trim(); if(!ln) continue;
+        try{
+          var obj = JSON.parse(ln);
+          var iso = obj.date || '';
+          if(/^\d{2}[\/\-]\d{2}[\/\-]\d{4}$/.test(iso)) iso = extractDateFromText(iso);
+          var res = Array.isArray(obj.result) ? obj.result : (Array.isArray(obj.numbers) ? obj.numbers : []);
+          var nums = res.map(Number);
+          if(nums.length < (cfg.special?7:6)) continue;
+          var main = nums.slice(0,6), sp = cfg.special ? nums[6] : null;
+          var id = obj.id != null ? pad5(String(obj.id).replace(/\D/g,'')) : '';
+          var d = { id:id, date:iso, numbers:main, special:sp, jp1:obj.jackpot1||obj.jackpot||null, jp2:obj.jackpot2||null };
+          if(validDraw(d, mode) && !seen[d.date]){ seen[d.date]=1; out.push(d); }
+        }catch(e){}
       }
-      if(nums.length < (cfg.special?7:6)) return null;
-      var main = nums.slice(0,6), sp = cfg.special ? nums[6] : null;
-      var money = ((desc||'').match(/[\d]{1,3}(?:[.,][\d]{3}){2,}/g)||[])
-        .map(function(s){ return parseInt(s.replace(/[.,]/g,''),10); })
-        .filter(function(v){ return v>=100000000; });
-      var d = { id: idM ? idM[1] : '', date:iso, numbers:main, special:sp, jp1:money[0]||null, jp2:money[1]||null };
-      return validDraw(d, mode) ? d : null;
-    }
-    function parseVietlottRss2Json(text, mode){
-      var out=[], seen={};
-      try{
-        var j = JSON.parse(text);
-        if(!j || !Array.isArray(j.items)) return [];
-        j.items.forEach(function(it){
-          var d = parseVietlottRssItem(it.title, it.description || it.content, mode);
-          if(d && !seen[drawKey(d)]){ seen[drawKey(d)]=1; out.push(d); }
-        });
-      }catch(e){}
-      return out;
-    }
-    function parseVietlottRssXml(xmlText, mode){
-      var out=[], seen={};
-      try{
-        var doc = new DOMParser().parseFromString(xmlText, 'text/xml');
-        var items = doc.querySelectorAll('item');
-        for(var i=0;i<items.length;i++){
-          var title = (items[i].querySelector('title')||{}).textContent || '';
-          var desc  = (items[i].querySelector('description')||{}).textContent || '';
-          var d = parseVietlottRssItem(title, desc, mode);
-          if(d && !seen[drawKey(d)]){ seen[drawKey(d)]=1; out.push(d); }
-        }
-      }catch(e){}
       return out;
     }
     function parseVietlottHtml(html, mode){
-      var cfg=MODES[mode], out=[], seen={};
+      var cfg = MODES[mode], need = cfg.special ? 7 : 6;
+      var out = [], seen = {};
       function push(id, iso, nums, jp1, jp2){
-        if(nums.length < (cfg.special?7:6)) return;
-        var main=nums.slice(0,6), sp=cfg.special?nums[6]:null;
-        var d={ id:id||'', date:iso, numbers:main, special:sp, jp1:jp1||null, jp2:jp2||null };
+        if(!iso || nums.length < need) return;
+        var main = nums.slice(0,6), sp = cfg.special ? nums[6] : null;
+        var d = { id:id ? pad5(id) : '', date:iso, numbers:main, special:sp, jp1:jp1||null, jp2:jp2||null };
         if(!validDraw(d, mode)) return;
-        var k=drawKey(d); if(seen[k]) return; seen[k]=1; out.push(d);
+        if(seen[d.date]) return;
+        seen[d.date] = 1;
+        out.push(d);
       }
-      try{
-        var doc=new DOMParser().parseFromString(html,'text/html');
-        var rows=doc.querySelectorAll('tr, .box_kqxs, .kqxs');
-        for(var i=0;i<rows.length;i++){
-          var tr=rows[i], txt=tr.textContent||'';
-          var dm=txt.match(/(\d{2})\/(\d{2})\/(\d{4})/); if(!dm) continue;
-          var iso=dm[3]+'-'+dm[2]+'-'+dm[1];
-          var im=txt.match(/#?\s?(\d{5})\b/);
-          var nums=[], els=tr.querySelectorAll('.bong_tron,.ball,.bool,span,td div,li');
-          for(var j=0;j<els.length;j++){
-            var t=(els[j].textContent||'').trim();
-            if(/^\d{1,2}$/.test(t)){ var v=parseInt(t,10); if(v>=1&&v<=cfg.max) nums.push(v); }
+
+      // Clean HTML -> normalized flat text (works uniformly on xosodaiphat.com, kqxs.vn, minhngoc.net)
+      var flat = (html||'')
+        .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+        .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/&nbsp;|&#160;/gi, ' ')
+        .replace(/\s+/g, ' ');
+
+      // Find every DD-MM-YYYY or DD/MM/YYYY date occurrence and inspect surrounding draw block
+      var dateRe = /(\d{2})[\/\-](\d{2})[\/\-](20\d{2})/g, dm;
+      while((dm = dateRe.exec(flat)) !== null){
+        var day = +dm[1], mon = +dm[2], yr = +dm[3];
+        if(day<1||day>31||mon<1||mon>12) continue;
+        var iso = yr+'-'+pad(mon)+'-'+pad(day);
+        var idx = dm.index;
+        var before = flat.slice(Math.max(0, idx - 90), idx);
+        // Skip countdown / upcoming draw banners
+        if(/(?:tiếp theo|đang chờ|sắp quay|mở thưởng tiếp)/i.test(before)) continue;
+
+        // Look immediately after the date for 6 (Mega) or 7 (Power) distinct numbers 01..max
+        var afterShort = flat.slice(idx + dm[0].length, idx + dm[0].length + 140);
+        // Stop before prize table header if present
+        var cut = afterShort.search(/(?:Các con số|Giải thưởng|Jackpot|Trùng khớp)/i);
+        var ballZone = cut >= 0 ? afterShort.slice(0, cut) : afterShort;
+        // Remove any time stamps like 18:05:00 or draw IDs like #01598
+        ballZone = ballZone.replace(/\d{1,2}:\d{2}(?::\d{2})?/g, ' ').replace(/#\s*\d{4,5}/g, ' ');
+
+        var rawTokens = ballZone.match(/\b\d{1,2}\b/g) || [];
+        var nums = [], uniq = {};
+        for(var t=0; t<rawTokens.length; t++){
+          var v = parseInt(rawTokens[t], 10);
+          if(v>=1 && v<=cfg.max && !uniq[v]){
+            uniq[v] = 1;
+            nums.push(v);
+            if(nums.length === need) break;
+          } else if(nums.length > 0 && nums.length < need){
+            // Reset if we hit a stray number before the real sequence (e.g. "6/45" -> 6, 45)
+            nums = []; uniq = {};
+            if(v>=1 && v<=cfg.max){ uniq[v]=1; nums.push(v); }
           }
-          if(nums.length < (cfg.special?7:6)){
-            var cleaned=txt.replace(/\d{2}\/\d{2}\/\d{4}/g,' ').replace(/#?\s?\d{5}\b/g,' ');
-            var mm=cleaned.match(/\b\d{1,2}\b/g);
-            if(mm) nums=mm.map(Number).filter(function(v){return v>=1&&v<=cfg.max;});
-          }
-          var money=(txt.match(/[\d]{1,3}(?:[.,][\d]{3}){2,}/g)||[]).map(function(s){ return parseInt(s.replace(/[.,]/g,''),10); })
-                     .filter(function(v){ return v>=100000000; });
-          push(im?im[1]:null, iso, nums, money[0]||null, money[1]||null);
         }
-      }catch(e){}
+        if(nums.length < need) continue;
+
+        // Extract draw ID (4 or 5 digits like "Kỳ 1598" or "Kỳ vé: #01598")
+        var idM = (before + ' ' + flat.slice(idx, idx + 45)).match(/(?:Kỳ(?:\s*vé)?|QSMT|#)\s*:?\s*#?\s*(\d{4,5})\b/i);
+        var idStr = idM ? idM[1] : '';
+
+        // Extract Jackpot 1 & 2 from following 420 chars
+        var afterLong = flat.slice(idx + dm[0].length, idx + dm[0].length + 450);
+        var nextDrawPos = afterLong.search(/(?:Kỳ\s+\d{4,5}|Kỳ\s*vé|Kết quả Xổ số (?:Mega|Power))/i);
+        if(nextDrawPos > 30) afterLong = afterLong.slice(0, nextDrawPos);
+        var money = (afterLong.match(/\b\d{1,3}(?:[.,]\d{3}){2,}\b/g) || [])
+          .map(function(s){ return parseInt(s.replace(/[.,]/g,''), 10); })
+          .filter(function(v){ return v >= 100000000; });
+
+        push(idStr, iso, nums, money[0]||null, cfg.special ? (money[1]||null) : null);
+      }
       return out;
     }
 
@@ -1404,7 +1437,6 @@
           byDate[d.date] = d;
           added++;
         } else {
-          // Fill missing id/jp if newer source has it
           var ex = byDate[d.date];
           if(!ex.id && d.id) ex.id = d.id;
           if(!ex.jp1 && d.jp1) ex.jp1 = d.jp1;
@@ -1417,58 +1449,80 @@
       return added;
     }
 
+    /* Fast Parallel Race & Merge for Vietlott (NO vietlott.vn) */
     function syncVietlottMode(mode){
       var cfg = MODES[mode], proxies = getProxyList();
-      var candidates = [];
-      // 1. xskt.com.vn RSS via rss2json (nhanh & ổn định nhất)
-      candidates.push({
-        label:'xskt.com.vn (rss2json)',
-        url:'https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(cfg.rss),
-        parse:function(t){ return parseVietlottRss2Json(t, mode); }
-      });
-      // 2. xskt.com.vn RSS raw qua các CORS proxy
-      proxies.forEach(function(p){
-        candidates.push({
-          label:'xskt.com.vn RSS ('+p.name+')',
-          url:p.build(cfg.rss),
-          parse:function(t){ return parseVietlottRssXml(t, mode); }
+      var wave1 = [], wave2 = [];
+
+      // Wave 1 (chạy song song ngay lập tức): xosodaiphat, minhngoc.net, kqxs.vn qua proxy nhanh nhất + GitHub JSONL CORS-native
+      cfg.sources.slice(0, 3).forEach(function(src){
+        proxies.slice(0, 2).forEach(function(p){
+          wave1.push({
+            label: src.name + ' (' + p.name + ')',
+            url: p.build(src.url),
+            parse: function(t){ return parseVietlottHtml(t, mode); }
+          });
         });
       });
-      // 3. Trang chủ chính thức vietlott.vn qua các CORS proxy
-      proxies.forEach(function(p){
-        candidates.push({
-          label:'vietlott.vn ('+p.name+')',
-          url:p.build(cfg.url),
-          parse:function(t){ return parseVietlottHtml(t, mode); }
+      if(cfg.jsonl){
+        wave1.push({
+          label: 'GitHub vietlott-data (CORS)',
+          url: cfg.jsonl + '?_t=' + Date.now(),
+          parse: function(t){ return parseVietlottJsonl(t, mode); }
         });
-      });
-      // 4. Dự phòng minhngoc.net.vn qua proxy
-      proxies.slice(0,2).forEach(function(p){
-        candidates.push({
-          label:'minhngoc.net.vn ('+p.name+')',
-          url:p.build(cfg.fallback),
-          parse:function(t){ return parseVietlottHtml(t, mode); }
+      }
+
+      // Wave 2 (dự phòng song song nếu Wave 1 thất bại): codetabs + minhngoc.net.vn
+      var fbProxies = proxies.slice(2);
+      if(!fbProxies.length) fbProxies = proxies;
+      cfg.sources.forEach(function(src){
+        fbProxies.forEach(function(p){
+          wave2.push({
+            label: src.name + ' (' + p.name + ')',
+            url: p.build(src.url),
+            parse: function(t){ return parseVietlottHtml(t, mode); }
+          });
         });
       });
 
-      var idx = 0;
-      function tryNext(){
-        if(idx >= candidates.length){
-          state.meta.sources[mode] = { ok:false, label:'Tất cả nguồn đều lỗi/timeout', time:Date.now() };
-          return Promise.resolve({ ok:false, added:0, source:null });
-        }
-        var c = candidates[idx++];
-        return fetchTimeout(c.url, 9000).then(function(txt){
-          var fresh = c.parse(txt);
-          if(!fresh || !fresh.length) throw new Error('empty');
-          var added = mergeDraws(mode, fresh);
-          state.meta.sources[mode] = { ok:true, label:c.label, time:Date.now() };
-          return { ok:true, added:added, source:c.label };
-        }).catch(function(){
-          return tryNext();
+      function runParallelWave(tasks, timeoutMs){
+        var bestSource = null, bestDate = '', totalAdded = 0, okAny = false;
+        var jobs = tasks.map(function(c){
+          return fetchTimeout(c.url, timeoutMs).then(function(txt){
+            var fresh = c.parse(txt);
+            if(!fresh || !fresh.length) return null;
+            var added = mergeDraws(mode, fresh);
+            totalAdded += added;
+            okAny = true;
+            var newest = fresh.reduce(function(mx, d){ return d.date > mx ? d.date : mx; }, '');
+            if(newest > bestDate || !bestSource){
+              bestDate = newest;
+              bestSource = c.label;
+            }
+            // Cập nhật giao diện ngay lập tức khi có nguồn đầu tiên trả về dữ liệu mới!
+            if(added > 0){ renderLatest(); renderHistory(); renderDailyRecs(); }
+            return { label:c.label, newest:newest, added:added };
+          }).catch(function(){ return null; });
+        });
+        return Promise.all(jobs).then(function(){
+          return { ok:okAny, added:totalAdded, source:bestSource, newest:bestDate };
         });
       }
-      return tryNext();
+
+      return runParallelWave(wave1, 6500).then(function(r1){
+        if(r1.ok){
+          state.meta.sources[mode] = { ok:true, label:r1.source, time:Date.now() };
+          return r1;
+        }
+        return runParallelWave(wave2, 8000).then(function(r2){
+          if(r2.ok){
+            state.meta.sources[mode] = { ok:true, label:r2.source, time:Date.now() };
+            return r2;
+          }
+          state.meta.sources[mode] = { ok:false, label:'Tất cả nguồn đều bận/lỗi', time:Date.now() };
+          return { ok:false, added:0, source:null };
+        });
+      });
     }
 
     /* ---- XS 3 Miền Parsers (rss2json / XML RSS) ---- */
@@ -1572,65 +1626,82 @@
         });
       });
 
-      var idx = 0;
-      function tryNext(){
-        if(idx >= candidates.length){
-          state.meta.sources['xs_'+region] = { ok:false, label:'Lỗi kết nối', time:Date.now() };
-          return Promise.resolve({ ok:false, added:0, source:null });
-        }
-        var c = candidates[idx++];
-        return fetchTimeout(c.url, 9000).then(function(txt){
+      // Chạy song song để lấy nguồn nhanh nhất
+      var okAny = false, totalAdded = 0, bestSrc = null, bestDate = '';
+      var jobs = candidates.map(function(c){
+        return fetchTimeout(c.url, 7000).then(function(txt){
           var fresh = c.parse(txt);
-          if(!fresh || !fresh.length) throw new Error('empty');
+          if(!fresh || !fresh.length) return null;
           var added = mergeXs3m(region, fresh, c.label);
-          state.meta.sources['xs_'+region] = { ok:true, label:c.label, time:Date.now() };
-          return { ok:true, added:added, source:c.label };
-        }).catch(function(){
-          return tryNext();
-        });
-      }
-      return tryNext();
+          totalAdded += added;
+          okAny = true;
+          var newest = fresh.reduce(function(mx, d){ return d.date > mx ? d.date : mx; }, '');
+          if(newest > bestDate || !bestSrc){ bestDate = newest; bestSrc = c.label; }
+          return true;
+        }).catch(function(){ return null; });
+      });
+
+      return Promise.all(jobs).then(function(){
+        if(okAny){
+          state.meta.sources['xs_'+region] = { ok:true, label:bestSrc, time:Date.now() };
+          return { ok:true, added:totalAdded, source:bestSrc };
+        }
+        state.meta.sources['xs_'+region] = { ok:false, label:'Lỗi kết nối', time:Date.now() };
+        return { ok:false, added:0, source:null };
+      });
     }
 
     var syncing = false, syncingXs = false;
     function setSyncUI(stateName, label, timeText){
-      var dot=$('sync-dot'); dot.className='dot'+(stateName==='busy'?' busy':(stateName==='err'?' err':''));
-      if(label!=null) $('sync-label').textContent=label;
-      if(timeText!=null) $('sync-time').textContent=timeText;
+      var dot = $('sync-dot');
+      if(dot) dot.className = 'dot' + (stateName==='busy' ? ' busy' : (stateName==='err' ? ' err' : ''));
+      if(label != null && $('sync-label')) $('sync-label').textContent = label;
+      if(timeText != null && $('sync-time')) $('sync-time').textContent = timeText;
     }
     function lastSyncText(){
-      var t=state.meta.lastSync; if(!t) return 'Chưa đồng bộ';
-      var d=new Date(t);
+      var t = state.meta.lastSync;
+      if(!t) return 'Chưa đồng bộ';
+      var d = new Date(t);
       return pad(d.getHours())+':'+pad(d.getMinutes())+' '+pad(d.getDate())+'/'+pad(d.getMonth()+1);
     }
-
-    function syncXs3m(manual, isAuto1845){
+    function syncXs3m(manual, isAuto){
       if(syncingXs) return Promise.resolve(false);
       syncingXs = true;
-      if(manual) setSyncUI('busy', 'Đang tải XS 3 Miền…', null);
-      var regs = ['mb','mt','mn'];
-      return Promise.all(regs.map(function(r){ return syncXsRegion(r); })).then(function(res){
+      if(manual) setSyncUI('busy', 'Đang cập nhật XS 3 Miền…', null);
+      return Promise.all([
+        syncXsRegion('mb'),
+        syncXsRegion('mt'),
+        syncXsRegion('mn')
+      ]).then(function(res){
         syncingXs = false;
-        var okRegs = regs.filter(function(r,i){ return res[i].ok; });
-        if(okRegs.length){
-          state.meta.lastXsSync = Date.now();
-          if(isAuto1845) state.meta.lastXs3mAutoDate = vnTodayISO();
+        var okList = res.filter(function(r){ return r.ok; });
+        var totalAdded = res.reduce(function(s, r){ return s + (r.added||0); }, 0);
+        if(okList.length){
+          state.meta.lastXs3mSync = Date.now();
           saveMeta();
-          var detail = regs.map(function(r,i){ return XS_REGIONS[r].name+(res[i].ok?' OK ('+res[i].source+')':' Lỗi'); }).join(' • ');
-          addLog((isAuto1845?'[Tự động 18:45] ':'')+'XS 3 Miền: '+detail);
-          if(isAuto1845) toast('🔔 Đã tự động cập nhật kết quả XS 3 Miền 18:45!');
-          else if(manual) toast('Đã cập nhật XS 3 Miền ('+okRegs.length+'/3 miền)');
-          if(manual) setSyncUI('ok', 'Đã cập nhật XS 3 Miền', lastSyncText());
-        } else {
-          addLog('XS 3 Miền: Không tải được từ các nguồn RSS/Proxy, đang hiển thị dữ liệu đã lưu.');
+          addLog((isAuto ? '[Tự động 18:45] ' : '') + 'XS 3 Miền: ' +
+            ['MB','MT','MN'].map(function(n, idx){ return n + (res[idx].ok ? (' OK (+'+res[idx].added+')') : ' Lỗi'); }).join(' • '));
           if(manual){
-            setSyncUI('err', 'XS 3 Miền: dùng dữ liệu đã lưu', lastSyncText());
-            toast('Không tải được XS 3 Miền — đang hiển thị dữ liệu đã lưu');
+            setSyncUI('ok', 'Đã cập nhật XS 3 Miền', lastSyncText());
+            toast(totalAdded > 0 ? ('Đã cập nhật XS 3 Miền (+'+totalAdded+' bảng mới)') : 'XS 3 Miền đã là dữ liệu mới nhất');
+          } else if(isAuto){
+            toast('⏰ Đã tự động cập nhật kết quả XS 3 Miền 18:45');
           }
+          renderXs3m();
+          renderSourceStatus();
+          return true;
+        } else {
+          addLog((isAuto ? '[Tự động 18:45] ' : '') + 'XS 3 Miền đồng bộ thất bại (proxy/mạng bận).');
+          if(manual){
+            setSyncUI('err', 'Không tải được XS 3 Miền', lastSyncText());
+            toast('Không tải được XS 3 Miền — thử lại sau ít giây');
+          }
+          renderSourceStatus();
+          return false;
         }
-        renderXs3m();
-        renderSourceStatus();
-        return okRegs.length > 0;
+      }).catch(function(){
+        syncingXs = false;
+        return false;
       });
     }
 
@@ -1678,6 +1749,31 @@
       var vn = getVNNow();
       var clk = $('vn-clock');
       if(clk) clk.textContent = pad(vn.getHours())+':'+pad(vn.getMinutes())+':'+pad(vn.getSeconds())+' ('+pad(vn.getDate())+'/'+pad(vn.getMonth()+1)+')';
+
+      // Tự động chuyển khuyến nghị sang kỳ kế tiếp khi chạm mốc 17:00 hoặc 18:30
+      var slotKey = vnTodayISO() + '|' + (vn.getHours() >= 17 ? (vn.getHours()*60+vn.getMinutes() >= 18*60+30 ? 'post' : 'cutoff') : 'pre');
+      if(state._recSlotKey && state._recSlotKey !== slotKey){
+        state._recSlotKey = slotKey;
+        renderDailyRecs();
+        renderXsAdvice();
+      } else {
+        state._recSlotKey = slotKey;
+      }
+
+      // Cập nhật đếm ngược hiệu lực 17:00 nếu đang hiển thị
+      var vlCutEl = $('daily-cutoff-cd');
+      var xsCutEl = $('xs-cutoff-cd');
+      if(vlCutEl || xsCutEl){
+        var cutTarget = new Date(vn.getFullYear(), vn.getMonth(), vn.getDate(), 17, 0, 0);
+        var cdMs = cutTarget.getTime() - vn.getTime();
+        if(cdMs > 0){
+          var cs = Math.floor(cdMs/1000), ch = Math.floor(cs/3600), cm = Math.floor((cs%3600)/60), csec = cs%60;
+          var txt = pad(ch)+':'+pad(cm)+':'+pad(csec);
+          if(vlCutEl) vlCutEl.textContent = txt;
+          if(xsCutEl) xsCutEl.textContent = txt;
+        }
+      }
+
       var stEl = $('xs3m-auto-status');
       if(!stEl) return;
       var today = vnTodayISO();
@@ -1781,48 +1877,121 @@
     }
 
     /* ================= RENDER: XS 3 MIỀN ================= */
-    function analyzeXsRegion(region, dayObj){
-      if(!dayObj || !dayObj.stations || !dayObj.stations.length) return null;
+    function getXsRecTarget(region){
+      var vn = getVNNow();
+      var today = vnTodayISO();
+      var mins = vn.getHours()*60 + vn.getMinutes();
+      var list = state.xs3m[region] || [];
+      var hasTodayResult = list.some(function(d){ return d.date === today; });
+      var tomorrowDate = new Date(vn.getFullYear(), vn.getMonth(), vn.getDate() + 1, 12, 0, 0);
+      var tomorrow = isoOf(tomorrowDate);
+
+      if(hasTodayResult){
+        return {
+          targetISO: tomorrow,
+          isToday: false,
+          status: 'rolled_after_result',
+          badge: 'Kỳ ' + fmtDate(tomorrow) + ' • Đến 17:00',
+          banner: '🎯 Khuyến nghị cho kỳ quay kế tiếp: <b>' + weekdayName(tomorrow) + ', ' + fmtDate(tomorrow) + '</b> (kỳ hôm nay ' + fmtDate(today) + ' đã kết thúc) — Hiệu lực đến <b>17:00 ngày ' + fmtDate(tomorrow) + '</b>.'
+        };
+      }
+      if(mins >= 17*60){
+        return {
+          targetISO: tomorrow,
+          isToday: false,
+          status: 'rolled_after_17',
+          badge: 'Kỳ ' + fmtDate(tomorrow) + ' • Đến 17:00',
+          banner: '⏰ Khuyến nghị hôm nay đã hết hiệu lực lúc 17:00 — Đã chuyển sang khuyến nghị cho kỳ kế tiếp: <b>' + weekdayName(tomorrow) + ', ' + fmtDate(tomorrow) + '</b> (hiệu lực đến 17:00 ngày mai; tự cập nhật lại sau 18:45).'
+        };
+      }
+      return {
+        targetISO: today,
+        isToday: true,
+        status: 'active_today',
+        badge: 'Hiệu lực đến 17:00 hôm nay',
+        banner: '⏳ Khuyến nghị cho kỳ quay hôm nay: <b>' + weekdayName(today) + ', ' + fmtDate(today) + '</b> — Còn <b class="countdown" id="xs-cutoff-cd">--:--:--</b> đến hạn 17:00.'
+      };
+    }
+
+    function analyzeXsRegion(region, targetISO){
+      var list = state.xs3m[region] || [];
+      if(!list.length) return null;
+      var latestDay = list[0];
       var order = XS_REGIONS[region].hasG8
         ? ['db','g1','g2','g3','g4','g5','g6','g7','g8']
         : ['db','g1','g2','g3','g4','g5','g6','g7'];
-      var freq = {}, headCnt = [0,0,0,0,0,0,0,0,0,0], tailCnt = [0,0,0,0,0,0,0,0,0,0];
+
+      // Thống kê xác suất trên toàn bộ các kỳ đã lưu (tối đa 14 ngày)
+      var totalFreq = {}, dayHits = {}, pairFreq = {}, totalSlots = 0;
+      var latestFreq = {}, headCnt = [0,0,0,0,0,0,0,0,0,0], tailCnt = [0,0,0,0,0,0,0,0,0,0];
       var dbList = [];
-      dayObj.stations.forEach(function(st){
-        order.forEach(function(k){
-          var arr = (st.prizes && st.prizes[k]) || [];
-          arr.forEach(function(num){
-            if(num.length >= 2){
-              var l2 = num.slice(-2);
-              freq[l2] = (freq[l2]||0) + 1;
-              var h = parseInt(l2[0],10), t = parseInt(l2[1],10);
-              if(!isNaN(h)) headCnt[h]++;
-              if(!isNaN(t)) tailCnt[t]++;
-              if(k==='db') dbList.push({ full:num, l2:l2, rev:l2[1]+l2[0], station:st.name });
-            }
+
+      list.forEach(function(dayObj, dIdx){
+        var daySet = {};
+        (dayObj.stations || []).forEach(function(st){
+          order.forEach(function(k){
+            var arr = (st.prizes && st.prizes[k]) || [];
+            arr.forEach(function(num){
+              if(num.length >= 2){
+                var l2 = num.slice(-2);
+                totalFreq[l2] = (totalFreq[l2]||0) + 1;
+                daySet[l2] = 1;
+                totalSlots++;
+                if(dIdx === 0){
+                  latestFreq[l2] = (latestFreq[l2]||0) + 1;
+                  var h = parseInt(l2[0],10), t = parseInt(l2[1],10);
+                  if(!isNaN(h)) headCnt[h]++;
+                  if(!isNaN(t)) tailCnt[t]++;
+                  if(k==='db') dbList.push({ full:num, l2:l2, rev:l2[1]+l2[0], station:st.name });
+                }
+              }
+            });
           });
         });
+        var uniqDay = Object.keys(daySet).sort();
+        uniqDay.forEach(function(n){ dayHits[n] = (dayHits[n]||0) + 1; });
+        for(var a=0;a<uniqDay.length;a++){
+          for(var b=a+1;b<uniqDay.length;b++){
+            var pk = uniqDay[a]+'-'+uniqDay[b];
+            pairFreq[pk] = (pairFreq[pk]||0) + 1;
+          }
+        }
       });
 
-      // Multi-hit (>=2 nháy)
-      var multi = Object.keys(freq).filter(function(k){ return freq[k]>=2; })
-        .map(function(k){ return { num:k, cnt:freq[k] }; })
+      // Số nóng nhất (tần suất xuất hiện cao nhất)
+      var hotArr = Object.keys(totalFreq)
+        .map(function(k){
+          return {
+            num:k,
+            cnt:totalFreq[k],
+            latestCnt:latestFreq[k]||0,
+            days:dayHits[k]||1,
+            prob: totalSlots ? (totalFreq[k]/totalSlots*100) : 0
+          };
+        })
+        .sort(function(a,b){ return (b.cnt - a.cnt) || (b.latestCnt - a.latestCnt) || (a.num < b.num ? -1 : 1); });
+
+      // Cặp số nóng hay đi cùng nhau
+      var hotPairArr = Object.keys(pairFreq)
+        .map(function(k){
+          var ab = k.split('-');
+          var score = pairFreq[k]*3 + (totalFreq[ab[0]]||0) + (totalFreq[ab[1]]||0);
+          return { a:ab[0], b:ab[1], together:pairFreq[k], score:score };
+        })
+        .sort(function(x,y){ return (y.together - x.together) || (y.score - x.score); });
+
+      var multi = Object.keys(latestFreq).filter(function(k){ return latestFreq[k]>=2; })
+        .map(function(k){ return { num:k, cnt:latestFreq[k] }; })
         .sort(function(a,b){ return b.cnt - a.cnt || (a.num < b.num ? -1 : 1); });
 
-      // Đầu câm & Đuôi câm
       var headCam = [], tailCam = [];
       for(var d=0;d<=9;d++){
         if(headCnt[d]===0) headCam.push(d);
         if(tailCnt[d]===0) tailCam.push(d);
       }
-      var minHead = 0, minTail = 0;
-      for(var d2=1;d2<=9;d2++){
-        if(headCnt[d2] < headCnt[minHead]) minHead = d2;
-        if(tailCnt[d2] < tailCnt[minTail]) minTail = d2;
-      }
 
-      // Deterministic daily 5 picks
-      var seedStr = vnTodayISO() + '|xs2d|' + region + '|' + dayObj.date + '|' + state.xsAdviceSalt;
+      // Sinh 5 số khuyến nghị ưu tiên Số Nóng + Cặp Hay Đi Cùng Nhau (ổn định theo kỳ quay đích)
+      var seedStr = (targetISO||vnTodayISO()) + '|xs_hotpairs|' + region + '|' + latestDay.date + '|' + state.xsAdviceSalt;
       var rng = mulberry32(hashStr(seedStr));
       var picks = [], seen = {};
       function addPick(num, tone, reason){
@@ -1831,66 +2000,58 @@
         picks.push({ num:num, tone:tone, reason:reason });
       }
 
-      // 1) ĐB & Đảo
-      if(dbList.length){
+      // 1) Ưu tiên cặp số nóng hay đi cùng nhau nhất
+      if(hotPairArr.length){
+        var pairChoice = hotPairArr[Math.floor(rng()*Math.min(hotPairArr.length, 4))];
+        var coDesc = list.length > 1
+          ? ('đi cùng nhau ' + pairChoice.together + '/' + list.length + ' kỳ gần nhất')
+          : ('cùng xuất hiện nổi bật kỳ ' + fmtDate(latestDay.date));
+        addPick(pairChoice.a, 'red', pairChoice.a + ' (cặp nóng ' + pairChoice.a + '–' + pairChoice.b + '): Ra ' + totalFreq[pairChoice.a] + ' lần (' + (totalFreq[pairChoice.a]/totalSlots*100).toFixed(1) + '%), ' + coDesc);
+        addPick(pairChoice.b, 'red', pairChoice.b + ' (cặp nóng ' + pairChoice.a + '–' + pairChoice.b + '): Ra ' + totalFreq[pairChoice.b] + ' lần (' + (totalFreq[pairChoice.b]/totalSlots*100).toFixed(1) + '%), ' + coDesc);
+      }
+
+      // 2) Ưu tiên số nóng nhiều nháy nhất
+      for(var hIdx=0; hIdx<hotArr.length && picks.length<4; hIdx++){
+        var hi = hotArr[(hIdx + state.xsAdviceSalt) % Math.min(hotArr.length, 8)];
+        if(!hi || seen[hi.num]) continue;
+        var extra = hi.latestCnt >= 2 ? (' — vừa về ' + hi.latestCnt + ' nháy kỳ ' + fmtDate(latestDay.date)) : '';
+        addPick(hi.num, 'gold', hi.num + ' (số nóng): Xuất hiện ' + hi.cnt + ' lần qua ' + list.length + ' kỳ (xác suất thực nghiệm ' + hi.prob.toFixed(1) + '% so với chuẩn 1,0%)' + extra);
+      }
+
+      // 3) Lô rơi / đảo từ Giải ĐB kỳ gần nhất
+      if(dbList.length && picks.length < 5){
         var dbPick = dbList[Math.floor(rng()*dbList.length)];
-        addPick(dbPick.l2, 'red', dbPick.l2 + ' – ' + dbPick.rev + ': Lô rơi & đảo từ Giải ĐB ' + dbPick.full + (dbList.length>1 ? ' ('+dbPick.station+')' : ''));
-        if(dbPick.rev !== dbPick.l2){
-          addPick(dbPick.rev, 'red', dbPick.rev + ': Đảo/lộn của 2 số cuối Giải ĐB (' + dbPick.l2 + ')');
-        }
+        var candDb = !seen[dbPick.l2] ? dbPick.l2 : dbPick.rev;
+        addPick(candDb, 'teal', candDb + ' (rơi/đảo Giải ĐB): Từ Giải ĐB ' + dbPick.full + ' (' + dbPick.station + ') kỳ ' + fmtDate(latestDay.date));
       }
 
-      // 2) Về nhiều nháy
-      if(multi.length){
-        var mIdx = Math.floor(rng()*Math.min(multi.length, 3));
-        var mItem = multi[mIdx];
-        addPick(mItem.num, 'gold', mItem.num + ': Nổi bật — về ' + mItem.cnt + ' nháy kỳ gần nhất');
-      }
-
-      // 3) Đầu câm / Đuôi câm (hoặc ít xuất hiện nhất)
-      if(headCam.length){
-        var hc = headCam[Math.floor(rng()*headCam.length)];
-        var hcPair = rng() < 0.5 ? (''+hc+hc) : (''+hc+'0');
-        addPick(hcPair, 'teal', hcPair + ': Bù đầu ' + hc + ' câm kỳ gần nhất (kép/đầu ' + hc + ')');
-      } else {
-        var lhPair = rng() < 0.5 ? (''+minHead+minHead) : (''+minHead+'0');
-        addPick(lhPair, 'teal', lhPair + ': Bù đầu ' + minHead + ' ít xuất hiện nhất (' + headCnt[minHead] + ' lần)');
-      }
-
-      if(tailCam.length){
-        var tc = tailCam[Math.floor(rng()*tailCam.length)];
-        var tcPair = rng() < 0.5 ? ('0'+tc) : (''+tc+tc);
-        addPick(tcPair, 'teal', tcPair + ': Bù đuôi ' + tc + ' câm kỳ gần nhất');
-      } else {
-        var ltPair = rng() < 0.5 ? ('0'+minTail) : (''+minTail+minTail);
-        addPick(ltPair, 'teal', ltPair + ': Bù đuôi ' + minTail + ' ít xuất hiện nhất (' + tailCnt[minTail] + ' lần)');
-      }
-
-      // Fill remaining up to 5 picks
-      var guard = 0;
-      while(picks.length < 5 && guard++ < 80){
-        var cand = pad(Math.floor(rng()*100));
-        if(!seen[cand]){
-          addPick(cand, 'teal', cand + ': Số cân bằng bổ sung theo chu kỳ ngày ' + fmtDate(vnTodayISO()));
-        }
+      // Bổ sung số nóng tiếp theo nếu chưa đủ 5
+      for(var kIdx=0; kIdx<hotArr.length && picks.length<5; kIdx++){
+        var hk = hotArr[kIdx];
+        addPick(hk.num, 'teal', hk.num + ' (số nóng bổ sung): Xuất hiện ' + hk.cnt + ' lần (' + hk.prob.toFixed(1) + '%)');
       }
 
       return {
+        latestDate: latestDay.date,
+        sampleDays: list.length,
         dbList:dbList, multi:multi, headCam:headCam, tailCam:tailCam,
-        minHead:minHead, minTail:minTail, headCnt:headCnt, tailCnt:tailCnt,
+        hotTop:hotArr.slice(0, 6),
+        pairTop:hotPairArr.slice(0, 3),
         picks:picks
       };
     }
 
     function renderXsAdvice(){
       var reg = state.xsRegion;
-      var vnToday = vnTodayISO();
-      $('xs-adv-badge').textContent = XS_REGIONS[reg].name + ' • ' + fmtDate(vnToday);
+      var target = getXsRecTarget(reg);
+      $('xs-adv-heading').textContent = '🎯 Khuyến nghị 2 số cuối ' + XS_REGIONS[reg].name;
+      $('xs-adv-badge').textContent = target.badge;
+      $('xs-adv-target-banner').innerHTML = target.banner;
 
       // Summary strip for all 3 regions
       var stripHtml = ['mb','mt','mn'].map(function(r){
-        var dObj = (state.xs3m[r] && state.xs3m[r][0]) || null;
-        var an = analyzeXsRegion(r, dObj);
+        var tR = getXsRecTarget(r);
+        var an = analyzeXsRegion(r, tR.targetISO);
         var top2 = an ? an.picks.slice(0,2).map(function(p){ return p.num; }).join(' – ') : '—';
         return '<div class="xs-adv-mini'+(r===reg?' on':'')+'" data-xs-jump="'+r+'">'+
           '<span class="lbl">'+XS_REGIONS[r].name+'</span>'+
@@ -1898,9 +2059,7 @@
       }).join('');
       $('xs-adv-strip').innerHTML = stripHtml;
 
-      var list = state.xs3m[reg] || [];
-      var dayObj = list.find(function(d){ return d.date === state.xsDate; }) || list[0];
-      var an = analyzeXsRegion(reg, dayObj);
+      var an = analyzeXsRegion(reg, target.targetISO);
       if(!an){
         $('xs-adv-body').innerHTML = '<div class="small muted">Chưa có dữ liệu kỳ quay để phân tích 2 số cuối.</div>';
         state.xsLastAdviceText = '';
@@ -1912,28 +2071,27 @@
         return '<span class="xs-pick-ball'+cls+'">'+p.num+'</span>';
       }).join('');
 
+      var hotSummary = an.hotTop.map(function(h){ return '<b>'+h.num+'</b> ('+h.cnt+' lần)'; }).join(', ');
+      var pairSummary = an.pairTop.map(function(p){ return '<b>'+p.a+'–'+p.b+'</b>'; }).join(' • ');
       var dbSummary = an.dbList.map(function(x){
         return '<b>'+x.l2+'</b> ↔ <b>'+x.rev+'</b>' + (an.dbList.length>1 ? ' ('+esc(x.station)+')' : '');
       }).join(' • ');
-      var multiSummary = an.multi.length
-        ? an.multi.slice(0,5).map(function(m){ return '<b>'+m.num+'</b> ('+m.cnt+' nháy)'; }).join(', ')
-        : 'Không có số về từ 2 nháy trở lên';
       var camSummary =
-        'Đầu câm: ' + (an.headCam.length ? '<b class="err-text">Đầu '+an.headCam.join(', ')+'</b>' : 'Không có (ít nhất: Đầu '+an.minHead+' — '+an.headCnt[an.minHead]+' lần)') +
-        ' • Đuôi câm: ' + (an.tailCam.length ? '<b class="err-text">Đuôi '+an.tailCam.join(', ')+'</b>' : 'Không có (ít nhất: Đuôi '+an.minTail+' — '+an.tailCnt[an.minTail]+' lần)');
+        'Đầu câm: ' + (an.headCam.length ? '<b class="err-text">'+an.headCam.join(', ')+'</b>' : 'Không') +
+        ' • Đuôi câm: ' + (an.tailCam.length ? '<b class="err-text">'+an.tailCam.join(', ')+'</b>' : 'Không');
 
       $('xs-adv-body').innerHTML =
-        '<div class="small" style="font-weight:800;margin-top:4px">Bộ 5 cặp 2 số cuối tham khảo ('+XS_REGIONS[reg].name+' — từ kỳ '+fmtDate(dayObj.date)+'):</div>'+
+        '<div class="small" style="font-weight:800;margin-top:4px">Bộ 5 cặp 2 số cuối cho kỳ '+weekdayName(target.targetISO)+' '+fmtDate(target.targetISO)+' (thống kê '+an.sampleDays+' kỳ đến '+fmtDate(an.latestDate)+'):</div>'+
         '<div class="xs-picks">'+picksHtml+'</div>'+
         '<ul class="rec-reasons">'+an.picks.map(function(p){ return '<li>'+esc(p.reason)+'</li>'; }).join('')+'</ul>'+
         '<div class="xs-adv-box">'+
-          '<div>🔥 <b>Giải ĐB &amp; Đảo:</b> '+dbSummary+'</div>'+
-          '<div style="margin-top:4px">⚡ <b>Về nhiều nháy:</b> '+multiSummary+'</div>'+
-          '<div style="margin-top:4px">❄️ <b>Đầu / Đuôi câm:</b> '+camSummary+'</div>'+
+          '<div>🔥 <b>Số nóng nổi bật:</b> '+hotSummary+'</div>'+
+          '<div style="margin-top:4px">🔗 <b>Cặp hay đi cùng nhau:</b> '+(pairSummary||'—')+'</div>'+
+          '<div style="margin-top:4px">🎯 <b>Giải ĐB kỳ '+fmtDate(an.latestDate)+':</b> '+dbSummary+' • '+camSummary+'</div>'+
         '</div>';
 
-      state.xsLastAdviceText = 'Gợi ý 2 số cuối ' + XS_REGIONS[reg].name + ' (' + fmtDate(vnToday) + '): ' +
-        an.picks.map(function(p){ return p.num; }).join(' - ') + ' (Tham khảo từ kỳ ' + fmtDate(dayObj.date) + ')';
+      state.xsLastAdviceText = 'Khuyến nghị 2 số cuối ' + XS_REGIONS[reg].name + ' cho kỳ ' + fmtDate(target.targetISO) + ' (hiệu lực đến 17:00): ' +
+        an.picks.map(function(p){ return p.num; }).join(' - ') + ' [Thống kê nóng & cặp đi cùng nhau đến ' + fmtDate(an.latestDate) + ']';
     }
 
     function renderXs3m(){
@@ -2230,22 +2388,48 @@
         var key=nums.slice().sort(function(a,b){return a-b;}).join('-');
         if(seen[key]) return; seen[key]=1;
         var p=profileSet(nums, st, mode);
-        out.push({ numbers:nums.slice().sort(function(a,b){return a-b;}), score:p.score, reasons:p.reasons });
-      }
-      if(strategy==='pairs'){
-        var pairArr=Object.keys(st.pairs).map(function(k){return {k:k,v:st.pairs[k]};}).sort(function(a,b){return b.v-a.v;}).slice(0,8);
-        while(out.length<3 && tries++<300 && pairArr.length){
-          var pr=pairArr[Math.floor(Math.random()*pairArr.length)].k.split('-').map(Number);
-          var base=new Set(state.pins.concat(pr));
-          while(base.size<6) base.add(1+Math.floor(Math.random()*MODES[mode].max));
-          consider(Array.from(base));
+        // Cộng điểm mạnh cho chiến lược hot_pairs
+        var pairBonus = 0, foundPairs = [];
+        for(var a=0;a<5;a++) for(var b=a+1;b<6;b++){
+          var pk = nums[a]+'-'+nums[b];
+          if(st.pairs[pk]>=2){ pairBonus += st.pairs[pk]*6; foundPairs.push(pad(nums[a])+'–'+pad(nums[b])+' ('+st.pairs[pk]+' lần)'); }
         }
-        out.forEach(function(r){
-          for(var i=0;i<5;i++) for(var j=i+1;j<6;j++){
-            var k=r.numbers[i]+'-'+r.numbers[j];
-            if(st.pairs[k]>=3){ r.reasons.unshift('Chứa cặp '+pad(r.numbers[i])+'–'+pad(r.numbers[j])+' đã đi cùng nhau '+st.pairs[k]+' lần'); return; }
+        var reasons = p.reasons.slice();
+        if(foundPairs.length){
+          reasons.unshift('Cặp số hay đi cùng nhau: ' + foundPairs.slice(0,3).join(', '));
+        }
+        out.push({ numbers:nums.slice().sort(function(a,b){return a-b;}), score:p.score + (strategy==='hot_pairs'?pairBonus:0), reasons:reasons });
+      }
+      if(strategy==='hot_pairs' || strategy==='pairs'){
+        var pairArr=Object.keys(st.pairs).map(function(k){
+          var ab=k.split('-').map(Number);
+          return { k:k, v:st.pairs[k], hotScore:st.pairs[k]*4 + (st.freq[ab[0]]||0) + (st.freq[ab[1]]||0) };
+        }).sort(function(a,b){ return (b.v-a.v) || (b.hotScore-a.hotScore); }).slice(0,12);
+        var hotWeight = function(n){ return 1 + Math.pow(st.freq[n]||0, 1.5)*2.2; };
+        while(out.length<36 && tries++<360 && pairArr.length){
+          var pr=pairArr[Math.floor(Math.random()*Math.min(pairArr.length, 8))].k.split('-').map(Number);
+          var base=new Set(state.pins.concat(pr));
+          // Thử ghép thêm 1 cặp nóng liên kết nếu còn chỗ
+          if(base.size <= 4 && strategy==='hot_pairs'){
+            var linked = pairArr.filter(function(p){
+              var ab=p.k.split('-').map(Number);
+              return (base.has(ab[0]) && !base.has(ab[1])) || (base.has(ab[1]) && !base.has(ab[0]));
+            });
+            if(linked.length){
+              var lp = linked[Math.floor(Math.random()*Math.min(linked.length, 4))].k.split('-').map(Number);
+              lp.forEach(function(v){ if(base.size<6) base.add(v); });
+            }
           }
-        });
+          var guard=0;
+          while(base.size<6 && guard++<120){
+            var cand = weightedSet(mode, hotWeight);
+            for(var ci=0; ci<cand.length && base.size<6; ci++) base.add(cand[ci]);
+          }
+          while(base.size<6) base.add(1+Math.floor(Math.random()*MODES[mode].max));
+          consider(Array.from(base).sort(function(a,b){return a-b;}));
+        }
+        out.sort(function(a,b){return b.score-a.score;});
+        out = out.slice(0,3);
       } else {
         var weightOf = strategy==='hot' ? function(n){ return 1+st.freq[n]*2; }
                      : strategy==='overdue' ? function(n){ return 1+st.gap[n]*1.6; }
@@ -2254,7 +2438,6 @@
         out.sort(function(a,b){return b.score-a.score;});
         out=out.slice(0,3);
       }
-      if(strategy==='pairs'){ out.sort(function(a,b){return b.score-a.score;}); }
       return out;
     }
     function recCardHTML(r, mode){
@@ -2268,7 +2451,7 @@
       $('rec-list').innerHTML=list.length?list.map(function(r){return recCardHTML(r, state.mode);}).join(''):'<div class="small muted" style="margin-top:10px">Chưa tạo được bộ gợi ý — cần thêm dữ liệu kỳ quay.</div>';
     }
 
-    /* ---- deterministic daily Vietlott recommendations (UTC+7) ---- */
+    /* ---- deterministic daily Vietlott recommendations (17:00 UTC+7 cutoff + Hot & Co-occurring Pairs) ---- */
     function hashStr(str){
       var h = 2166136261 >>> 0;
       for(var i=0;i<str.length;i++){
@@ -2286,26 +2469,166 @@
         return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
       };
     }
-    function seededWeightedSet(mode, weightOf, rng){
-      var cfg=MODES[mode], picked=new Set(state.pins), guard=0;
-      while(picked.size<6 && guard++<600){
-        var total=0, n;
-        for(n=1;n<=cfg.max;n++) if(!picked.has(n)) total+=weightOf(n);
-        var r=rng()*total, acc=0, chosen=cfg.max;
-        for(n=1;n<=cfg.max;n++){ if(picked.has(n)) continue; acc+=weightOf(n); if(r<=acc){ chosen=n; break; } }
+    function getVietlottRecTarget(mode){
+      var cfg = MODES[mode];
+      var vn = getVNNow();
+      var today = vnTodayISO();
+      var mins = vn.getHours()*60 + vn.getMinutes();
+      var latest = state.draws[mode][0];
+      var isTodayDrawDay = cfg.days.indexOf(vn.getDay()) >= 0;
+      var hasTodayResult = latest && latest.date === today;
+
+      // Tìm kỳ quay đích theo quy tắc: hiệu lực đến 17:00 cùng ngày, sau 17:00 hoặc sau khi có KQ thì chuyển sang kỳ tiếp theo
+      var startDayOffset = 0;
+      var status = 'upcoming';
+      if(isTodayDrawDay){
+        if(hasTodayResult){
+          startDayOffset = 1;
+          status = 'post_draw';
+        } else if(mins >= 18*60 + 30){
+          startDayOffset = 1;
+          status = 'post_draw_wait';
+        } else if(mins >= 17*60){
+          startDayOffset = 1;
+          status = 'past_17_cutoff';
+        } else {
+          startDayOffset = 0;
+          status = 'active_today';
+        }
+      }
+
+      var targetISO = today;
+      for(var i=startDayOffset; i<=10; i++){
+        var cand = new Date(vn.getFullYear(), vn.getMonth(), vn.getDate() + i, 12, 0, 0);
+        if(cfg.days.indexOf(cand.getDay()) >= 0){
+          targetISO = isoOf(cand);
+          break;
+        }
+      }
+
+      // Tính mã kỳ quay mục tiêu
+      var targetKy = nextId(mode);
+      if(isTodayDrawDay && !hasTodayResult && startDayOffset === 1 && latest && /^\d+$/.test(latest.id)){
+        // Nếu đã qua 17:00 nhưng chưa có KQ hôm nay thì kỳ kế tiếp là latest + 2
+        targetKy = pad5(parseInt(latest.id, 10) + 2);
+      }
+
+      return {
+        targetISO: targetISO,
+        targetKy: targetKy,
+        status: status,
+        isToday: (targetISO === today)
+      };
+    }
+
+    function buildHotPairCandidate(mode, st, rng, pairPool, preferredPairIdx){
+      var cfg = MODES[mode];
+      var picked = new Set(state.pins);
+
+      // Bước 1: Chọn 1 cặp số nóng hay đi cùng nhau làm hạt nhân
+      if(pairPool.length){
+        var pIdx = preferredPairIdx != null ? (preferredPairIdx % pairPool.length) : Math.floor(rng()*Math.min(pairPool.length, 6));
+        var pr = pairPool[pIdx].nums;
+        pr.forEach(function(v){ if(picked.size < 6) picked.add(v); });
+      }
+
+      // Bước 2: Ưu tiên thêm 1 số có liên kết cặp với các số đã chọn & tần suất nóng
+      var guard = 0;
+      while(picked.size < 6 && guard++ < 400){
+        var total = 0, weights = {};
+        for(var n=1; n<=cfg.max; n++){
+          if(picked.has(n)) continue;
+          var coSum = 0;
+          picked.forEach(function(p){
+            var k = (n < p) ? (n+'-'+p) : (p+'-'+n);
+            coSum += (st.pairs[k] || 0);
+          });
+          // Trọng số xác suất: ưu tiên mạnh số nóng + số có tần suất đi cùng cao
+          var w = 0.5 + Math.pow(st.freq[n] || 0, 1.45) * 2.4 + coSum * 4.5;
+          weights[n] = w;
+          total += w;
+        }
+        var r = rng() * total, acc = 0, chosen = cfg.max;
+        for(var n2=1; n2<=cfg.max; n2++){
+          if(picked.has(n2)) continue;
+          acc += weights[n2];
+          if(r <= acc){ chosen = n2; break; }
+        }
         picked.add(chosen);
       }
-      while(picked.size<6) picked.add(1+Math.floor(rng()*cfg.max));
+      while(picked.size < 6) picked.add(1 + Math.floor(rng()*cfg.max));
       return Array.from(picked).sort(function(a,b){return a-b;});
     }
+
+    function scoreHotPairSet(nums, st, mode){
+      var cfg = MODES[mode];
+      var base = profileSet(nums, st, mode);
+      var uniformP = (6 / cfg.max) * 100;
+      var hotNums = [], pairHits = [], pairScore = 0, freqScore = 0;
+
+      nums.forEach(function(n){
+        var f = st.freq[n] || 0;
+        var empP = st.total ? (f / st.total * 100) : 0;
+        freqScore += f * 3.8;
+        if(empP >= uniformP * 1.15){
+          hotNums.push({ n:n, f:f, p:empP });
+        }
+      });
+      hotNums.sort(function(a,b){ return b.f - a.f; });
+
+      for(var i=0;i<5;i++){
+        for(var j=i+1;j<6;j++){
+          var k = nums[i]+'-'+nums[j];
+          var cnt = st.pairs[k] || 0;
+          if(cnt >= 2){
+            pairScore += cnt * 8.5;
+            pairHits.push({ a:nums[i], b:nums[j], cnt:cnt, p: st.total ? (cnt/st.total*100) : 0 });
+          }
+        }
+      }
+      pairHits.sort(function(a,b){ return b.cnt - a.cnt; });
+
+      var reasons = [];
+      if(hotNums.length){
+        reasons.push('Số nóng vượt xác suất chuẩn (' + uniformP.toFixed(1) + '%): ' +
+          hotNums.slice(0,4).map(function(x){ return pad(x.n) + ' (' + x.f + '/' + st.total + ' kỳ — ' + x.p.toFixed(0) + '%)'; }).join(', '));
+      }
+      if(pairHits.length){
+        reasons.push('Cặp số hay đi cùng nhau: ' +
+          pairHits.slice(0,3).map(function(x){ return pad(x.a) + '–' + pad(x.b) + ' (về chung ' + x.cnt + ' lần — ' + x.p.toFixed(0) + '%)'; }).join(', '));
+      }
+      base.reasons.forEach(function(r){
+        if(!/^Có \d+ số nóng/.test(r)) reasons.push(r);
+      });
+
+      return {
+        score: base.score + freqScore + pairScore,
+        reasons: reasons
+      };
+    }
+
     function renderDailyRecs(){
       var mode = state.mode, cfg = MODES[mode];
-      var vnToday = vnTodayISO(), wd = weekdayOf(vnToday);
-      $('daily-date-badge').textContent = weekdayName(vnToday) + ' • ' + fmtDate(vnToday);
-      var todayGame = ([2,4,6].indexOf(wd)>=0) ? 'Power 6/55 (18:00)' : 'Mega 6/45 (18:00)';
-      var isTodayActive = cfg.days.indexOf(wd) >= 0;
-      $('daily-schedule-note').innerHTML = 'Hôm nay quay: <b>'+todayGame+'</b>' +
-        (isTodayActive ? ' — Bộ số cố định cho kỳ quay hôm nay.' : (' — Đang gợi ý cho kỳ <b>'+cfg.name+'</b> sắp tới.'));
+      var target = getVietlottRecTarget(mode);
+      var latest = state.draws[mode][0];
+
+      $('daily-rec-heading').textContent = '🎯 Khuyến nghị ' + cfg.name + ' — Kỳ #' + target.targetKy;
+      if(target.status === 'active_today'){
+        $('daily-date-badge').textContent = 'Hiệu lực đến 17:00 hôm nay';
+        $('daily-target-banner').innerHTML = '⏳ Áp dụng cho kỳ quay <b>#' + esc(target.targetKy) + ' (' + weekdayName(target.targetISO) + ', ' + fmtDate(target.targetISO) + ')</b> — Còn <b class="countdown" id="daily-cutoff-cd">--:--:--</b> đến hạn 17:00.';
+      } else if(target.status === 'past_17_cutoff'){
+        $('daily-date-badge').textContent = 'Đã qua 17:00 → Kỳ sau';
+        $('daily-target-banner').innerHTML = '⏰ Khuyến nghị hôm nay đã hết hiệu lực lúc 17:00 — Đã chuyển sang khuyến nghị cho kỳ kế tiếp <b>#' + esc(target.targetKy) + ' (' + weekdayName(target.targetISO) + ', ' + fmtDate(target.targetISO) + ')</b> • Hiệu lực đến 17:00 ngày ' + fmtDate(target.targetISO) + '.';
+      } else if(target.status === 'post_draw'){
+        $('daily-date-badge').textContent = 'Kỳ sau • Đến 17:00 ' + fmtDate(target.targetISO);
+        $('daily-target-banner').innerHTML = '✅ Kỳ hôm nay đã kết thúc — Khuyến nghị cho kỳ kế tiếp: <b>#' + esc(target.targetKy) + ' (' + weekdayName(target.targetISO) + ', ' + fmtDate(target.targetISO) + ')</b> • Hiệu lực đến <b>17:00 ngày ' + fmtDate(target.targetISO) + '</b>.';
+      } else {
+        $('daily-date-badge').textContent = 'Đến 17:00 ' + fmtDate(target.targetISO);
+        $('daily-target-banner').innerHTML = '📌 Khuyến nghị cho kỳ quay sắp tới: <b>#' + esc(target.targetKy) + ' (' + weekdayName(target.targetISO) + ', ' + fmtDate(target.targetISO) + ')</b> • Hiệu lực đến <b>17:00 ngày ' + fmtDate(target.targetISO) + '</b>.';
+      }
+
+      var st = computeStats(mode, state.win, null);
+      $('daily-schedule-note').innerHTML = 'Tính toán theo xác suất thống kê từ <b>' + st.total + ' kỳ gần nhất</b>' + (latest ? (' (cập nhật đến kỳ #' + esc(latest.id) + ' ngày ' + fmtDate(latest.date) + ').') : '.');
 
       var pinNote = $('daily-pin-note');
       if(state.pins.length){
@@ -2320,27 +2643,46 @@
         return;
       }
 
-      var st = computeStats(mode, state.win, null);
-      var latestId = state.draws[mode][0].id || '0';
-      var seedBase = vnToday + '|' + mode + '|' + latestId + '|' + state.pins.slice().sort(function(a,b){return a-b;}).join(',') + '|' + state.dailySalt;
+      // Danh sách cặp số nóng hay đi cùng nhau
+      var pairPool = Object.keys(st.pairs)
+        .map(function(k){
+          var ab = k.split('-').map(Number);
+          return {
+            nums: ab,
+            cnt: st.pairs[k],
+            rank: st.pairs[k]*5 + (st.freq[ab[0]]||0) + (st.freq[ab[1]]||0)
+          };
+        })
+        .sort(function(a,b){ return (b.cnt - a.cnt) || (b.rank - a.rank); })
+        .slice(0, 12);
 
-      // Bộ 1 — Cân bằng thống kê
-      var rng1 = mulberry32(hashStr(seedBase + '|balanced'));
+      var latestId = latest ? (latest.id || latest.date) : '0';
+      var seedBase = target.targetISO + '|' + target.targetKy + '|' + mode + '|' + latestId + '|' + state.pins.slice().sort(function(a,b){return a-b;}).join(',') + '|' + state.dailySalt;
+
+      // Bộ 1 — Chủ lực: Số Nóng & Cặp Đi Cùng Nhau mạnh nhất
+      var rng1 = mulberry32(hashStr(seedBase + '|hotpair1'));
       var best1 = null;
-      for(var i=0;i<60;i++){
-        var cand1 = seededWeightedSet(mode, function(n){ return 1 + st.freq[n]*0.7 + st.gap[n]*0.5; }, rng1);
-        var p1 = profileSet(cand1, st, mode);
-        if(!best1 || p1.score > best1.score) best1 = { title:'Bộ 1 — Cân bằng thống kê', numbers:cand1, reasons:p1.reasons };
+      for(var i=0;i<80;i++){
+        var cand1 = buildHotPairCandidate(mode, st, rng1, pairPool, i < 12 ? (i % Math.min(pairPool.length||1, 4)) : null);
+        var p1 = scoreHotPairSet(cand1, st, mode);
+        if(!best1 || p1.score > best1.score){
+          best1 = { title:'Bộ 1 — Ưu tiên Số Nóng & Cặp Hay Đi Cùng Nhau', numbers:cand1, reasons:p1.reasons };
+        }
       }
 
-      // Bộ 2 — Nóng kết hợp Gan (khác Bộ 1)
-      var rng2 = mulberry32(hashStr(seedBase + '|hotgap'));
+      // Bộ 2 — Bổ trợ: Cặp Nóng thứ 2 + Cân Bằng Xác Suất Tổng & Vùng Số
+      var rng2 = mulberry32(hashStr(seedBase + '|hotpair2'));
       var best2 = null, key1 = best1.numbers.join('-');
-      for(var j=0;j<60;j++){
-        var cand2 = seededWeightedSet(mode, function(n){ return 1 + st.freq[n]*1.5 + st.gap[n]*1.4; }, rng2);
+      for(var j=0;j<80;j++){
+        var cand2 = buildHotPairCandidate(mode, st, rng2, pairPool, pairPool.length > 2 ? (1 + (j % Math.min(pairPool.length - 1, 6))) : null);
         if(cand2.join('-') === key1) continue;
-        var p2 = profileSet(cand2, st, mode);
-        if(!best2 || p2.score > best2.score) best2 = { title:'Bộ 2 — Nóng kết hợp Gan', numbers:cand2, reasons:p2.reasons };
+        // Tránh trùng quá 3 số với Bộ 1 để đa dạng hóa
+        var overlap = cand2.filter(function(v){ return best1.numbers.indexOf(v) >= 0; }).length;
+        if(overlap > 3 && j < 60) continue;
+        var p2 = scoreHotPairSet(cand2, st, mode);
+        if(!best2 || p2.score > best2.score){
+          best2 = { title:'Bộ 2 — Cặp Nóng Kết Hợp Cân Bằng Xác Suất', numbers:cand2, reasons:p2.reasons };
+        }
       }
 
       var sets = [best1, best2].filter(Boolean);
@@ -2348,7 +2690,7 @@
         return '<div class="daily-set">' +
           '<div class="daily-set-head"><span class="daily-set-title">' + esc(s.title) + '</span></div>' +
           '<div class="balls nowrap">' + ballsHTML(s.numbers, mode, null) + '</div>' +
-          '<ul class="rec-reasons">' + s.reasons.slice(0,3).map(function(r){ return '<li>'+esc(r)+'</li>'; }).join('') + '</ul>' +
+          '<ul class="rec-reasons">' + s.reasons.slice(0,4).map(function(r){ return '<li>'+esc(r)+'</li>'; }).join('') + '</ul>' +
           '<div class="row" style="margin-top:8px">' +
             '<button class="btn primary sm" type="button" data-add-sms="' + s.numbers.join(',') + '" style="flex:1">+ Đưa vào SMS 9969</button>' +
             '<button class="btn sm" type="button" data-save-set="' + s.numbers.join(',') + '" style="flex:0 0 auto">💾 Lưu</button>' +
@@ -2733,9 +3075,11 @@
     /* ================= INIT ================= */
     loadStore();
     bind();
-    switchMode('power');
+    // Mặc định mở đúng loại vé quay hôm nay (T4/T6/CN -> Mega 6/45, T3/T5/T7 -> Power 6/55)
+    var initWd = getVNNow().getDay();
+    switchMode(([3,5,0].indexOf(initWd) >= 0) ? 'mega' : 'power');
     $('m-date').value=todayISO();
-    setSyncUI(state.meta.lastSync?'ok':'busy', state.meta.lastSync?'Đã tải dữ liệu đã lưu':'Lần đầu mở app', lastSyncText());
+    setSyncUI(state.meta.lastSync?'ok':'busy', state.meta.lastSync?'Đã tải dữ liệu đã lưu':'Đang đồng bộ nhanh…', lastSyncText());
     renderLog();
     renderSourceStatus();
     setInterval(function(){ tickCountdown(); tickVNClock(); }, 1000);
@@ -2743,6 +3087,14 @@
     setInterval(checkAuto1845, 30000);
     checkAuto1845();
     syncAll(false);
+    // Tự động cập nhật nhanh mỗi khi người dùng quay lại app (sau >= 60 giây)
+    document.addEventListener('visibilitychange', function(){
+      if(document.visibilityState === 'visible'){
+        checkAuto1845();
+        var last = state.meta.lastSync || 0;
+        if(Date.now() - last > 60000) syncAll(false);
+      }
+    });
     </script>
   </body>
 </html>
