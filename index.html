@@ -850,7 +850,7 @@
           <h2 style="margin:0">📅 Kết quả theo đúng ngày đăng nhập</h2>
           <div class="small" id="xs-fresh-status" style="margin-top:5px">Đang xác định ngày giờ Việt Nam…</div>
           <div id="xs-mb-prov-wrap" style="margin-top:8px">
-            <label class="fl" for="xs-mb-province" style="margin-top:0">Đài / tỉnh miền Bắc (lọc theo đài phụ trách trong dữ liệu)</label>
+            <label class="fl" for="xs-mb-province" style="margin-top:0">Đài / tỉnh miền Bắc (gán theo thứ trong tuần)</label>
             <select id="xs-mb-province">
               <option value="AUTO" selected>Tự động — đài của ngày đang xem</option>
               <option value="Hà Nội">Hà Nội</option>
@@ -860,12 +860,12 @@
               <option value="Thái Bình">Thái Bình</option>
               <option value="Quảng Ninh">Quảng Ninh</option>
             </select>
-            <div class="tiny muted" id="xs-prov-note" style="margin-top:5px">Chọn một tỉnh để nhảy tới ngày gần nhất đài đó phụ trách và chỉ xem bảng của đài đó. Nếu đài chưa có trong dữ liệu đã tải, app báo rõ thay vì hiển thị nhầm đài khác.</div>
+            <div class="tiny muted" id="xs-prov-note" style="margin-top:5px">Đài theo thứ: Thứ 2 Hà Nội • Thứ 3 Quảng Ninh • Thứ 4 Bắc Ninh • Thứ 5 Hà Nội • Thứ 6 Hải Phòng • Thứ 7 Nam Định • CN Thái Bình. Chọn một tỉnh để nhảy tới kỳ thật gần nhất của đài đó; chưa có kỳ thật của đài đó thì app báo rõ, không hiển thị nhầm đài khác.</div>
           </div>
           <div class="row" style="margin-top:10px">
             <button class="btn primary sm" type="button" id="btn-xs-fetch-latest" style="flex:1">⟳ Lấy kết quả mới nhất (bỏ qua bộ nhớ đệm)</button>
           </div>
-          <div class="tiny muted" style="margin-top:6px">Vì sao trước đây chỉ thấy ngày cũ? Dữ liệu mẫu trên máy chỉ tới 07/12/2026, luồng tự động cũ chỉ thử lại trong khung 16:20–21:00 và một số proxy/RSS trả bản đã lưu đệm. Bản SMS này: tính ngày theo <b>Asia/Saigon</b>, phân biệt <b>trước/sau giờ quay</b>, gắn dấu thời gian chống đệm vào mọi nguồn, thử lại ngoài khung giờ cũ và luôn ghi rõ <b>nguồn • ngày dữ liệu • trạng thái</b>. Nếu nguồn chưa đăng kết quả, app hiển thị kỳ gần nhất kèm cảnh báo — không tự tạo số.</div>
+          <div class="tiny muted" style="margin-top:6px">Bản vá khẩn: đã <b>xoá 11 kỳ mẫu 19–29/11/2026</b> khỏi dữ liệu hạt giống và tự lọc sạch khỏi bộ nhớ máy, đài miền Bắc gán đúng <b>theo thứ trong tuần</b>, và <b>4 số lô tô chỉ tính trên kỳ thật</b> — thiếu 15 kỳ thật thì báo thiếu, không tự tạo số. Ngày tính theo <b>Asia/Saigon</b>, luôn ghi rõ <b>nguồn • ngày dữ liệu • trạng thái</b>; nguồn chưa đăng kết quả thì hiển thị kỳ gần nhất kèm cảnh báo.</div>
         </div>
 
         <div class="modebar" style="padding-top:2px">
@@ -891,7 +891,7 @@
             <button class="btn sm" type="button" id="btn-xs-advice-reroll" style="flex:1">🔄 Đổi tổ hợp số nóng</button>
             <button class="btn primary sm" type="button" id="btn-xs-advice-copy" style="flex:1">📋 Sao chép</button>
           </div>
-          <div class="warn" style="margin-top:10px">🔥 Lọc <b>4 số lô tô (2 số cuối) nóng nhất trong 15 kỳ gần nhất</b> của miền đang chọn. Hiệu lực đến <b>17:00</b> ngày quay và tự động cập nhật sau khi có kết quả mới. Chỉ mang tính tham khảo.</div>
+          <div class="warn" style="margin-top:10px">🔥 Lọc <b>4 số lô tô (2 số cuối) nóng nhất trong 15 kỳ thật gần nhất</b> của miền đang chọn — chỉ tính kỳ thật đã tải, <b>không tính số mẫu</b>; chưa đủ 15 kỳ thật app báo thiếu thay vì gợi ý. Hiệu lực đến <b>17:00</b> ngày quay. Chỉ mang tính tham khảo.</div>
         </div>
 
         <div class="card">
@@ -1311,17 +1311,6 @@
         { date:'2026-12-02', source:'xskt.com.vn (RSS) 09/12/2026', stations:[{ name:'Miền Bắc', prizes:{ db:['87304'], g1:['24329'], g2:['64570','43007'], g3:['44068','82657','31355','98301','03759','42514'], g4:['6806','5261','1541','7240'], g5:['5642','6763','2332','2358','1160','4930'], g6:['374','019','388'], g7:['93','77','38','57'] } }] },
         { date:'2026-12-01', source:'xskt.com.vn (RSS) 09/12/2026', stations:[{ name:'Miền Bắc', prizes:{ db:['35839'], g1:['23761'], g2:['50776','88791'], g3:['30240','82665','14782','80144','45572','81738'], g4:['0239','7870','8489','6660'], g5:['1549','1537','5059','4237','9620','4952'], g6:['412','804','085'], g7:['95','46','59','71'] } }] },
         { date:'2026-11-30', source:'xskt.com.vn (RSS) 09/12/2026', stations:[{ name:'Miền Bắc', prizes:{ db:['41369'], g1:['26501'], g2:['81393','97867'], g3:['38883','79240','33378','95247','53784','27260'], g4:['8768','2865','2497','0804'], g5:['6200','8934','6862','5696','2720','8332'], g6:['246','847','014'], g7:['94','07','70','73'] } }] },
-        { date:'2026-11-29', source:'Dữ liệu lưu 20 kỳ', stations:[{ name:'Miền Bắc (Thái Bình)', prizes:{ db:['15627'], g1:['78986'], g2:['43249','96597'], g3:['81427','52886','69343','34749','90197','27686'], g4:['6427','8986','3149','7597'], g5:['4886','9227','6149','3797','8043','5386'], g6:['927','486','749'], g7:['27','86','49','97'] } }] },
-        { date:'2026-11-28', source:'Dữ liệu lưu 20 kỳ', stations:[{ name:'Miền Bắc (Nam Định)', prizes:{ db:['92386'], g1:['45749'], g2:['71897','38243'], g3:['64586','89149','23697','57427','91886','40349'], g4:['7886','3449','9297','6143'], g5:['8549','2786','6997','4327','9686','1849'], g6:['886','549','297'], g7:['86','49','97','43'] } }] },
-        { date:'2026-11-27', source:'Dữ liệu lưu 20 kỳ', stations:[{ name:'Miền Bắc (Hải Phòng)', prizes:{ db:['48149'], g1:['86597'], g2:['32986','74127'], g3:['59349','91786','46297','83543','20886','67449'], g4:['9449','6286','3897','7127'], g5:['5186','8749','4097','9343','2686','6949'], g6:['649','186','897'], g7:['49','86','97','27'] } }] },
-        { date:'2026-11-26', source:'Dữ liệu lưu 20 kỳ', stations:[{ name:'Miền Bắc (Hà Nội)', prizes:{ db:['76443'], g1:['39286'], g2:['85749','61897'], g3:['42943','97186','54649','28397','73586','19427'], g4:['8343','5986','4149','7697'], g5:['6786','3443','9149','2897','8286','5027'], g6:['743','386','949'], g7:['43','86','49','97'] } }] },
-        { date:'2026-11-25', source:'Dữ liệu lưu 20 kỳ', stations:[{ name:'Miền Bắc (Bắc Ninh)', prizes:{ db:['21997'], g1:['68486'], g2:['94149','53727'], g3:['75897','31286','89643','46949','62397','18586'], g4:['7997','4286','8549','3627'], g5:['9486','6197','2849','7343','5086','8797'], g6:['597','286','849'], g7:['97','86','49','43'] } }] },
-        { date:'2026-11-24', source:'Dữ liệu lưu 20 kỳ', stations:[{ name:'Miền Bắc (Quảng Ninh)', prizes:{ db:['83786'], g1:['52149'], g2:['69497','41843'], g3:['90286','74649','38997','61527','85386','27149'], g4:['6886','3549','9197','4943'], g5:['7249','8686','4497','9727','1586','6349'], g6:['486','749','197'], g7:['86','49','97','27'] } }] },
-        { date:'2026-11-23', source:'Dữ liệu lưu 20 kỳ', stations:[{ name:'Miền Bắc (Hà Nội)', prizes:{ db:['59427'], g1:['93886'], g2:['47197','82649'], g3:['68327','25986','91497','54743','79286','36549'], g4:['8427','4986','7297','3149'], g5:['6586','9827','4397','7643','2186','8949'], g6:['627','386','797'], g7:['27','86','97','49'] } }] },
-        { date:'2026-11-22', source:'Dữ liệu lưu 20 kỳ', stations:[{ name:'Miền Bắc (Thái Bình)', prizes:{ db:['34849'], g1:['71286'], g2:['86997','59443'], g3:['42749','95186','63897','28527','74386','19649'], g4:['9749','5386','8197','4643'], g5:['6986','3249','8897','5427','9186','2749'], g6:['849','286','697'], g7:['49','86','97','43'] } }] },
-        { date:'2026-11-21', source:'Dữ liệu lưu 20 kỳ', stations:[{ name:'Miền Bắc (Nam Định)', prizes:{ db:['62586'], g1:['84997'], g2:['37449','91243'], g3:['78186','53697','89449','41827','65286','29797'], g4:['8686','4297','7549','3943'], g5:['9397','6486','2849','8127','5786','7097'], g6:['586','897','349'], g7:['86','97','49','27'] } }] },
-        { date:'2026-11-20', source:'Dữ liệu lưu 20 kỳ', stations:[{ name:'Miền Bắc (Hải Phòng)', prizes:{ db:['95197'], g1:['48686'], g2:['73249','61943'], g3:['84797','29386','67549','51827','92486','38197'], g4:['7497','3686','8949','5243'], g5:['6186','8597','4749','9927','2386','7897'], g6:['197','686','449'], g7:['97','86','49','43'] } }] },
-        { date:'2026-11-19', source:'Dữ liệu lưu 20 kỳ', stations:[{ name:'Miền Bắc (Hà Nội)', prizes:{ db:['17343'], g1:['65886'], g2:['92449','48197'], g3:['76943','34286','81549','59797','93186','24627'], g4:['8843','4586','7149','3297'], g5:['6286','9443','5749','8397','1986','7627'], g6:['343','786','549'], g7:['43','86','49','97'] } }] }
       ],
       mt: [
         { date:'2026-12-08', source:'xskt.com.vn (RSS) 09/12/2026', stations:[{ name:'Đắk Lắk', prizes:{ db:['934921'], g1:['18422'], g2:['20410'], g3:['93250','06448'], g4:['29690','11615','28691','41412','12219','39535','41444'], g5:['3479'], g6:['4206','7488','2451'], g7:['857'], g8:['53'] } }, { name:'Quảng Nam', prizes:{ db:['887325'], g1:['47166'], g2:['05107'], g3:['84342','55910'], g4:['77549','34283','48668','76680','79370','39757','38184'], g5:['1676'], g6:['7526','6943','4336'], g7:['249'], g8:['18'] } }] },
@@ -1348,6 +1337,12 @@
       log:'vietlott_sms9969_log_v4'
     };
     var WD = ['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+    /* Đài miền Bắc theo thứ trong tuần (getDay: 0=CN,1=T2,...,6=T7) — nguồn sự thật duy nhất cho chọn tỉnh */
+    var MB_PROVINCE_BY_WEEKDAY = { 0:'Thái Bình', 1:'Hà Nội', 2:'Quảng Ninh', 3:'Bắc Ninh', 4:'Hà Nội', 5:'Hải Phòng', 6:'Nam Định' };
+    function mbProvinceForDate(iso){ return MB_PROVINCE_BY_WEEKDAY[weekdayOf(iso)] || ''; }
+    function isFakeXsEntry(item){ return /Dữ liệu (?:mẫu|lưu)/.test((item && item.source) || ''); }
+    function isRealXsEntry(item){ return !!(item && item.date && Array.isArray(item.stations) && item.stations.length && !isFakeXsEntry(item)); }
+    function realXsList(region){ return (state.xs3m[region] || []).filter(isRealXsEntry); }
 
     /* ================= STATE ================= */
     var state = {
@@ -1417,13 +1412,19 @@
       });
       var rawXs=null; try{ rawXs=localStorage.getItem(LS.xs3m); }catch(e){}
       var parsedXs={}; if(rawXs){ try{ parsedXs=JSON.parse(rawXs)||{}; }catch(e){ parsedXs={}; } }
+      var _purgedFake = 0;
       ['mb','mt','mn'].forEach(function(r){
         var list = Array.isArray(parsedXs[r]) ? parsedXs[r] : [];
         var byDate = {};
-        XS3M_SEED[r].forEach(function(item){ byDate[item.date] = item; });
-        list.forEach(function(item){ if(item && item.date && Array.isArray(item.stations) && item.stations.length) byDate[item.date] = item; });
+        XS3M_SEED[r].forEach(function(item){ if(isRealXsEntry(item)) byDate[item.date] = item; });
+        list.forEach(function(item){
+          if(isFakeXsEntry(item)){ _purgedFake++; return; }
+          if(item && item.date && Array.isArray(item.stations) && item.stations.length) byDate[item.date] = item;
+        });
         state.xs3m[r] = Object.keys(byDate).sort().reverse().slice(0, 20).map(function(k){ return byDate[k]; });
       });
+      /* Ghi đè lại bộ nhớ máy đã lọc sạch kỳ mẫu 19–29/11/2026 để lần mở sau không còn số giả */
+      if(_purgedFake > 0){ try{ localStorage.setItem(LS.xs3m, JSON.stringify(state.xs3m)); }catch(e){} }
       try{ state.saved=JSON.parse(localStorage.getItem(LS.saved)||'[]')||[]; }catch(e){ state.saved=[]; }
       try{ state.meta=JSON.parse(localStorage.getItem(LS.meta)||'{}')||{}; }catch(e){ state.meta={}; }
       try{ state.log=JSON.parse(localStorage.getItem(LS.log)||'[]')||[]; }catch(e){ state.log=[]; }
@@ -1843,10 +1844,11 @@
 
     function mergeXs3m(region, fresh, sourceLabel){
       var byDate = {}, added = 0;
-      state.xs3m[region].forEach(function(d){ byDate[d.date] = d; });
+      state.xs3m[region].forEach(function(d){ if(isRealXsEntry(d)) byDate[d.date] = d; });
       fresh.forEach(function(d){
+        if(!d || !d.date || isFakeXsEntry(d)) return;
         d.source = sourceLabel;
-        if(!byDate[d.date] || /Dữ liệu (?:mẫu|lưu 20 kỳ)/.test(byDate[d.date].source||'')) added++;
+        if(!byDate[d.date]) added++;
         byDate[d.date] = d;
       });
       state.xs3m[region] = Object.keys(byDate).sort().reverse().slice(0, 20).map(function(k){ return byDate[k]; });
@@ -2043,7 +2045,7 @@
       if(!stEl) return;
       var today = vnTodayISO();
       var reg = state.xsRegion;
-      var hasTodayReg = (state.xs3m[reg] || []).some(function(d){ return d.date === today; });
+      var hasTodayReg = realXsList(reg).some(function(d){ return d.date === today; });
       if(hasTodayReg){
         stEl.innerHTML = '<span class="ok-text">✓ Đã cập nhật kết quả ' + XS_REGIONS[reg].name + ' hôm nay (' + fmtDate(today) + ').</span>';
       } else {
@@ -2148,7 +2150,7 @@
       var vn = getVNNow();
       var today = vnTodayISO();
       var mins = vn.getHours()*60 + vn.getMinutes();
-      var list = state.xs3m[region] || [];
+      var list = realXsList(region);
       var hasTodayResult = list.some(function(d){ return d.date === today; });
       var tomorrowDate = new Date(vn.getFullYear(), vn.getMonth(), vn.getDate() + 1, 12, 0, 0);
       var tomorrow = isoOf(tomorrowDate);
@@ -2181,8 +2183,10 @@
     }
 
     function analyzeXsRegion(region, targetISO){
-      var list = (state.xs3m[region] || []).slice(0, 15);
-      if(!list.length) return null;
+      var list = realXsList(region).slice(0, 15);
+      if(list.length < 15){
+        return { insufficient:true, sampleDays:list.length, needed:15, latestDate:(list.length ? list[0].date : null), picks:[], hotTop:[], pairTop:[], dbList:[] };
+      }
       var latestDay = list[0];
       var order = XS_REGIONS[region].hasG8
         ? ['db','g1','g2','g3','g4','g5','g6','g7','g8']
@@ -2304,7 +2308,7 @@
       var stripHtml = ['mb','mt','mn'].map(function(r){
         var tR = getXsRecTarget(r);
         var an = analyzeXsRegion(r, tR.targetISO);
-        var top2 = an ? an.picks.slice(0,2).map(function(p){ return p.num; }).join(' – ') : '—';
+        var top2 = (an && !an.insufficient && an.picks.length) ? an.picks.slice(0,2).map(function(p){ return p.num; }).join(' – ') : ('Chưa đủ 15 kỳ (' + (an ? an.sampleDays : 0) + '/15)');
         return '<div class="xs-adv-mini'+(r===reg?' on':'')+'" data-xs-jump="'+r+'">'+
           '<span class="lbl">'+XS_REGIONS[r].name+'</span>'+
           '<div class="nums">'+esc(top2)+'</div></div>';
@@ -2312,8 +2316,9 @@
       $('xs-adv-strip').innerHTML = stripHtml;
 
       var an = analyzeXsRegion(reg, target.targetISO);
-      if(!an){
-        $('xs-adv-body').innerHTML = '<div class="small muted">Chưa có dữ liệu kỳ quay để phân tích 2 số cuối.</div>';
+      if(!an || an.insufficient){
+        var have = an ? an.sampleDays : 0;
+        $('xs-adv-body').innerHTML = '<div class="warn">⚠️ <b>Chưa đủ 15 kỳ thật</b> để tính 4 số lô tô cho ' + XS_REGIONS[reg].name + ' — hiện chỉ có <b>' + have + '/15 kỳ thật</b>' + (an && an.latestDate ? ' (mới nhất ' + fmtDate(an.latestDate) + ')' : '') + '. App <b>không dùng số mẫu và không tự tạo số</b>. Hãy bấm <b>⟳ Cập nhật ngay</b> hoặc <b>“Lấy kết quả mới nhất”</b> để tải thêm lịch sử thật từ các nguồn đối chiếu, đủ 15 kỳ thật app sẽ tự hiện 4 số.</div>';
         state.xsLastAdviceText = '';
         return;
       }
@@ -2372,19 +2377,19 @@
     function applyMbProvince(){
       var prov = state.xsMbProvince;
       var note = $('xs-prov-note');
-      if(prov === 'AUTO'){ if(note) note.textContent = 'Đang để Tự động — hiển thị đài phụ trách của ngày đang xem.'; return; }
-      var list = state.xs3m.mb || [];
+      var MAP_TXT = 'Thứ 2 Hà Nội • Thứ 3 Quảng Ninh • Thứ 4 Bắc Ninh • Thứ 5 Hà Nội • Thứ 6 Hải Phòng • Thứ 7 Nam Định • CN Thái Bình.';
+      if(prov === 'AUTO'){ if(note) note.textContent = 'Đang để Tự động — đài của mỗi ngày được gán theo thứ: ' + MAP_TXT; return; }
+      var list = realXsList('mb');
       var found = null;
       for(var i=0;i<list.length;i++){
-        var sts = list[i].stations || [];
-        for(var j=0;j<sts.length;j++){ if(sts[j].name.indexOf(prov) >= 0){ found = { date:list[i].date, station:sts[j].name }; break; } }
-        if(found) break;
+        if(mbProvinceForDate(list[i].date) === prov){ found = list[i]; break; }
       }
       if(found){
         state.xsDate = found.date;
-        if(note) note.innerHTML = 'Đài <b>' + esc(prov) + '</b>: ngày gần nhất phụ trách là <b>' + fmtDate(found.date) + '</b> (' + esc(found.station) + '). Đã chuyển bảng kết quả tới ngày đó.';
+        state.xsStation = 'ALL';
+        if(note) note.innerHTML = 'Đài <b>' + esc(prov) + '</b> (' + MAP_TXT + ') — kỳ thật gần nhất của đài này: <b>' + weekdayName(found.date) + ' ' + fmtDate(found.date) + '</b>. Đã chuyển bảng kết quả tới ngày đó.';
       } else {
-        if(note) note.innerHTML = '<span class="err-text">Chưa có dữ liệu đài ' + esc(prov) + ' trong các ngày đã tải — bấm “Lấy kết quả mới nhất” rồi chọn lại.</span>';
+        if(note) note.innerHTML = '<span class="err-text">Chưa có kỳ thật nào của đài ' + esc(prov) + ' trong ' + list.length + ' kỳ thật đã tải (' + MAP_TXT + ') — bấm “Lấy kết quả mới nhất” để tải thêm rồi chọn lại. App không hiển thị nhầm đài khác.</span>';
       }
     }
 
@@ -2408,7 +2413,8 @@
         state.xsDate = list[0].date;
       }
       dateSel.innerHTML = list.map(function(d){
-        return '<option value="'+d.date+'"'+(d.date===state.xsDate?' selected':'')+'>'+weekdayName(d.date)+' — '+fmtDate(d.date)+'</option>';
+        var provSuffix = (reg === 'mb') ? (' • Đài ' + mbProvinceForDate(d.date)) : '';
+        return '<option value="'+d.date+'"'+(d.date===state.xsDate?' selected':'')+'>'+weekdayName(d.date)+' — '+fmtDate(d.date)+provSuffix+'</option>';
       }).join('');
 
       var dayObj = list.find(function(d){ return d.date === state.xsDate; }) || list[0];
@@ -2433,10 +2439,7 @@
       var shownStations = (state.xsStation === 'ALL')
         ? stations
         : stations.filter(function(s){ return s.name === state.xsStation; });
-      if(reg === 'mb' && state.xsMbProvince && state.xsMbProvince !== 'AUTO'){
-        var provMatch = stations.filter(function(s){ return s.name.indexOf(state.xsMbProvince) >= 0; });
-        if(provMatch.length) shownStations = provMatch;
-      }
+      /* Miền Bắc chỉ có 1 đài/ngày: tỉnh được gán theo thứ của ngày đang xem, chọn tỉnh đã nhảy ngày ở applyMbProvince nên không lọc theo tên đài nữa */
 
       var order = XS_REGIONS[reg].hasG8
         ? [['db','ĐB'],['g1','G.1'],['g2','G.2'],['g3','G.3'],['g4','G.4'],['g5','G.5'],['g6','G.6'],['g7','G.7'],['g8','G.8']]
@@ -2469,9 +2472,10 @@
           return '<tr'+rowCls+'><th>'+label+'</th><td><div class="xs-nums">'+(numsHtml || '—')+'</div></td></tr>';
         }).join('');
 
+        var displayName = (reg === 'mb') ? ('Miền Bắc — Đài ' + mbProvinceForDate(dayObj.date)) : st.name;
         return '<div class="card">' +
           '<div class="draw-head">' +
-            '<span class="ky">' + esc(st.name) + '</span>' +
+            '<span class="ky">' + esc(displayName) + '</span>' +
             '<span class="muted small">' + weekdayName(dayObj.date) + ' ' + fmtDate(dayObj.date) + '</span>' +
           '</div>' +
           '<table class="xs-table"><tbody>' + rowsHtml + '</tbody></table>' +
@@ -3379,7 +3383,7 @@
           try{
             var enc = new TextEncoder();
             var manifestObj = { name:'SMS', short_name:'SMS', description:'SMS', start_url:'./index.html', scope:'.', display:'standalone', background_color:'#08080d', theme_color:'#08080d', icons:[{src:'icon-192.png', sizes:'192x192', type:'image/png', purpose:'any'},{src:'icon-512.png', sizes:'512x512', type:'image/png', purpose:'any'},{src:'icon-512.png', sizes:'512x512', type:'image/png', purpose:'maskable'}] };
-            var swJs = "var C='sms-v2';self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon.svg']);}));});self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim());});self.addEventListener('fetch',function(e){if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(function(r){var cp=r.clone();caches.open(C).then(function(c){c.put(e.request,cp);});return r;}).catch(function(){return caches.match(e.request);}));});";
+            var swJs = "var C='sms-v3';self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon.svg']);}));});self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return k!==C?caches.delete(k):null;}));}).then(function(){return self.clients.claim();}));});self.addEventListener('fetch',function(e){if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(function(r){var cp=r.clone();caches.open(C).then(function(c){c.put(e.request,cp);});return r;}).catch(function(){return caches.match(e.request);}));});";
             var htmlDoc = '<!doctype html>\n' + document.documentElement.outerHTML;
             var files = [
               { name:'index.html', data:enc.encode(htmlDoc) },
